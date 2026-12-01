@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import {
   ShieldAlert, ShieldX, Link2, Sparkles, ClipboardPaste, Trash2,
-  KeyRound, History, ExternalLink, AlertTriangle, CheckCircle2, HelpCircle, CreditCard
+  KeyRound, History, AlertTriangle, CheckCircle2, HelpCircle, CreditCard,
+  Settings, Copy, Check
 } from 'lucide-react';
 import {
-  ScamCategory, ScamResult, HistoryItem, WhoAmI,
-  checkScam, getSavedKey, setSavedKey, loadHistory, saveToHistory,
-  fetchWhoAmI, adminIssueSgKey
+  ScamCategory, ScamResult, HistoryItem, WhoAmI, AdminOverview,
+  checkScam, getSavedKey, setSavedKey, fetchWhoAmI, adminIssueSgKey,
+  recordVisit, adminGetOverview, adminSetKeyRevoked
 } from './api';
 import { COPY, LANGUAGES, LangCode, detectLang } from './i18n';
 
 const CAT_ORDER: ScamCategory[] = ['links', 'messages', 'jobs', 'marketplace', 'business'];
 const PAY_PERSONAL_URL = 'https://' + 'app.agentaos.ai/pay/aDgb-xafLLZwz9uIrMjAMA';
-const PAY_FAMILY_URL = 'https://' + 'app.agentaos.ai/pay/J0LQrI0QkRUN2u-XtAesnQ';
-
+const PAY_FAMILY_URL = 'https://' + 'app.agentaos.ai/pay/J0LQrIOQkRUN2u-XtAesnQ';
 
 export default function App() {
   const [lang, setLang] = useState<LangCode>(detectLang);
@@ -26,19 +26,37 @@ export default function App() {
   const [apiKey, setApiKey] = useState(getSavedKey);
   const [keyInput, setKeyInput] = useState(getSavedKey);
   const [who, setWho] = useState<WhoAmI | null>(null);
-  const [panel, setPanel] = useState<'none' | 'key' | 'guide' | 'plans'>('none');
+  const [panel, setPanel] = useState<'none' | 'key' | 'guide' | 'plans' | 'admin'>('none');
   const [legal, setLegal] = useState<'none' | 'terms' | 'privacy' | 'refund'>('none');
   const [sgPlan, setSgPlan] = useState<'sg_personal' | 'sg_family'>('sg_personal');
   const [sgLabel, setSgLabel] = useState('');
   const [issuedKey, setIssuedKey] = useState('');
   const [adminBusy, setAdminBusy] = useState(false);
+  const [adminData, setAdminData] = useState<AdminOverview | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const t = COPY[lang];
+
+  useEffect(() => {
+    recordVisit();
+  }, []);
 
   useEffect(() => {
     if (!apiKey) { setWho(null); return; }
     fetchWhoAmI(apiKey).then(setWho).catch(() => setWho(null));
   }, [apiKey]);
+
+  const loadAdmin = async () => {
+    setAdminBusy(true);
+    setError('');
+    try {
+      setAdminData(await adminGetOverview());
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Admin load failed');
+    } finally {
+      setAdminBusy(false);
+    }
+  };
 
   const changeLang = (next: LangCode) => {
     setLang(next);
@@ -50,22 +68,29 @@ export default function App() {
       const clip = await navigator.clipboard.readText();
       if (clip) { setText(clip); setError(''); }
     } catch {
-      setError('Clipboard blocked — paste manually into the box.');
+      setError('Clipboard blocked — paste manually.');
     }
   };
 
-  const handleScan = async (overrideText?: string) => {
+  const handleScan = async (overrideText?: string, overrideCat?: ScamCategory) => {
     const payload = (overrideText ?? text).trim();
+    const activeCat = overrideCat ?? cat;
     if (!payload || loading) return;
     setLoading(true);
     setError('');
     try {
-      const res = await checkScam(payload, cat, lang);
+      const res = await checkScam(payload, activeCat);
       setResult(res);
-      setHistory((prev) => [{ id: `${Date.now()}`, ts: Date.now(), snippet: payload.slice(0, 140), category: cat, result: res }, ...prev].slice(0, 15));
-      
+      setHistory((prev) => [{
+        id: `${Date.now()}`,
+        ts: Date.now(),
+        snippet: payload.slice(0, 140),
+        fullText: payload,
+        category: activeCat,
+        result: res,
+      }, ...prev].slice(0, 10));
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : 'Request failed');
+      setError(e instanceof Error ? e.message : 'Scan failed');
     } finally {
       setLoading(false);
     }
@@ -73,16 +98,18 @@ export default function App() {
 
   const handleSaveKey = async () => {
     const clean = keyInput.trim();
-    setSavedKey(clean);
-    setApiKey(clean);
-    if (!clean) { setWho(null); setPanel('none'); return; }
+    if (!clean) {
+      setSavedKey(''); setApiKey(''); setWho(null); setPanel('none'); setError('');
+      return;
+    }
     try {
       const info = await fetchWhoAmI(clean);
+      setSavedKey(clean);
+      setApiKey(clean);
       setWho(info);
       setError('');
       if (!info.admin) setPanel('none');
     } catch (e: unknown) {
-      setWho(null);
       setError(e instanceof Error ? e.message : 'Invalid key');
     }
   };
@@ -95,25 +122,49 @@ export default function App() {
       const k = await adminIssueSgKey(sgPlan, sgLabel);
       setIssuedKey(k);
       setSgLabel('');
+      await loadAdmin();
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : 'Failed to issue key');
+      setError(e instanceof Error ? e.message : 'Issue failed');
     } finally {
       setAdminBusy(false);
     }
   };
 
-  const badgeLabel = who?.role || (apiKey ? 'PRO' : 'FREE');
+  const handleToggleKey = async (name: string, revoke: boolean) => {
+    if (adminBusy) return;
+    setAdminBusy(true);
+    setError('');
+    try {
+      await adminSetKeyRevoked(name, revoke);
+      await loadAdmin();
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Action failed');
+    } finally {
+      setAdminBusy(false);
+    }
+  };
+
+  const copyText = async (val: string) => {
+    try {
+      await navigator.clipboard.writeText(val);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {}
+  };
+
+  const badgeLabel = who?.role || (apiKey ? 'KEY' : 'FREE');
   const isAdmin = Boolean(who?.admin);
 
   const riskColor = !result ? '#2dd4bf'
-    : result.risk_level === 'DANGER' ? '#ef4444'
+    : result.risk_level === 'DANGEROUS' ? '#ef4444'
     : result.risk_level === 'SUSPICIOUS' ? '#f59e0b'
     : '#10b981';
 
   const riskLabel = !result ? ''
-    : result.risk_level === 'DANGER' ? t.danger
+    : result.risk_level === 'DANGEROUS' ? t.danger
     : result.risk_level === 'SUSPICIOUS' ? t.suspicious
     : t.safe;
+                            
 
   return (
     <div style={{ minHeight: '100vh', background: 'radial-gradient(circle at 50% 0%, #0f1f3a 0%, #060b19 55%)', color: '#f8fafc', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
@@ -227,44 +278,83 @@ export default function App() {
           </div>
         )}
 
-        {panel === 'key' && (
-          <div style={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: 14, padding: 12, marginBottom: 12 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 4 }}>{t.proKey} ({badgeLabel})</div>
-            <div style={{ fontSize: 12, color: '#94a3b8', marginBottom: 8 }}>{t.proHint}</div>
-            <div style={{ display: 'flex', gap: 8 }}>
+          {panel === 'key' && (
+          <div style={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: 14, padding: 14, marginBottom: 14 }}>
+            <div style={{ fontSize: 13, fontWeight: 800, marginBottom: 4 }}>{t.keyTitle}</div>
+            <div style={{ fontSize: 12, color: '#94a3b8', marginBottom: 8 }}>{t.keySub}</div>
+            <div style={{ display: 'flex', gap: 6 }}>
               <input
+                type="password"
                 value={keyInput}
                 onChange={(e) => setKeyInput(e.target.value)}
                 placeholder="Enter key..."
-                style={{ flex: 1, padding: '8px 10px', borderRadius: 9, border: '1px solid #334155', background: '#070b14', color: '#f8fafc', fontSize: 13 }}
+                style={{ flex: 1, padding: '8px 10px', borderRadius: 10, border: '1px solid #334155', background: '#020617', color: '#f8fafc', fontSize: 12 }}
               />
-              <button onClick={handleSaveKey} style={{ padding: '8px 14px', borderRadius: 9, border: 'none', background: '#2dd4bf', color: '#041019', fontWeight: 800, fontSize: 13, cursor: 'pointer' }}>
+              <button onClick={handleSaveKey} style={{ padding: '8px 14px', borderRadius: 10, border: 'none', background: '#2dd4bf', color: '#042f2e', fontWeight: 800, fontSize: 12, cursor: 'pointer' }}>
                 {t.save}
               </button>
             </div>
             {isAdmin && (
-              <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid #1e293b' }}>
-                <div style={{ fontSize: 12, fontWeight: 800, color: '#fbbf24', marginBottom: 6 }}>Admin · Issue Scam Guard Key</div>
-                <div style={{ display: 'flex', gap: 6, marginBottom: 6 }}>
-                  <select value={sgPlan} onChange={(e) => setSgPlan(e.target.value as 'sg_personal' | 'sg_family')} style={{ padding: '7px 8px', borderRadius: 8, border: '1px solid #334155', background: '#070b14', color: '#f8fafc', fontSize: 12 }}>
+              <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #1e293b' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                  <span style={{ fontSize: 12, fontWeight: 800, color: '#fbbf24', display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <Settings size={13} /> COMMAND CENTER
+                  </span>
+                  <button onClick={loadAdmin} disabled={adminBusy} style={{ padding: '4px 10px', borderRadius: 8, border: '1px solid #334155', background: '#020617', color: '#cbd5e1', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>
+                    {adminBusy ? '...' : 'Refresh'}
+                  </button>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginBottom: 10 }}>
+                  <div style={{ background: '#020617', border: '1px solid #1e293b', borderRadius: 10, padding: '8px 10px' }}>
+                    <div style={{ fontSize: 10, color: '#94a3b8' }}>VISITS TODAY</div>
+                    <div style={{ fontSize: 16, fontWeight: 900, color: '#2dd4bf' }}>{adminData ? adminData.visits_today : '—'}</div>
+                  </div>
+                  <div style={{ background: '#020617', border: '1px solid #1e293b', borderRadius: 10, padding: '8px 10px' }}>
+                    <div style={{ fontSize: 10, color: '#94a3b8' }}>TOTAL VISITS</div>
+                    <div style={{ fontSize: 16, fontWeight: 900, color: '#38bdf8' }}>{adminData ? adminData.visits_total : '—'}</div>
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: 6, marginBottom: 8 }}>
+                  <select value={sgPlan} onChange={(e) => setSgPlan(e.target.value as 'sg_personal' | 'sg_family')} style={{ padding: '7px', borderRadius: 8, border: '1px solid #334155', background: '#020617', color: '#f8fafc', fontSize: 11 }}>
                     <option value="sg_personal">Personal ($2.99)</option>
                     <option value="sg_family">Family ($5.99)</option>
                   </select>
-                  <input value={sgLabel} onChange={(e) => setSgLabel(e.target.value)} placeholder="client email / note" style={{ flex: 1, padding: '7px 8px', borderRadius: 8, border: '1px solid #334155', background: '#070b14', color: '#f8fafc', fontSize: 12 }} />
-                  <button onClick={handleIssueKey} disabled={adminBusy} style={{ padding: '7px 11px', borderRadius: 8, border: 'none', background: '#f59e0b', color: '#041019', fontWeight: 800, fontSize: 12, cursor: 'pointer' }}>
+                  <input value={sgLabel} onChange={(e) => setSgLabel(e.target.value)} placeholder="client@email" style={{ flex: 1, minWidth: 0, padding: '7px 8px', borderRadius: 8, border: '1px solid #334155', background: '#020617', color: '#f8fafc', fontSize: 11 }} />
+                  <button onClick={handleIssueKey} disabled={adminBusy} style={{ padding: '7px 11px', borderRadius: 8, border: 'none', background: '#fbbf24', color: '#1e1b04', fontWeight: 800, fontSize: 11, cursor: 'pointer' }}>
                     {adminBusy ? '...' : 'Issue'}
                   </button>
                 </div>
-                {issuedKey && <div style={{ fontSize: 11.5, color: '#34d399', wordBreak: 'break-all', background: '#070b14', padding: 7, borderRadius: 8 }}>{issuedKey}</div>}
+                {issuedKey && (
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, marginBottom: 8, padding: '6px 8px', background: '#020617', borderRadius: 8, fontSize: 11, color: '#34d399', wordBreak: 'break-all' }}>
+                    <span>{issuedKey}</span>
+                    <button onClick={() => copyText(issuedKey)} style={{ padding: '4px 8px', borderRadius: 6, border: '1px solid #334155', background: '#0f172a', color: '#f8fafc', fontSize: 10, cursor: 'pointer', flexShrink: 0 }}>
+                      {copied ? <Check size={12} /> : <Copy size={12} />}
+                    </button>
+                  </div>
+                )}
+                {adminData && adminData.keys.length > 0 && (
+                  <div style={{ maxHeight: 170, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 5 }}>
+                    {adminData.keys.map((k) => (
+                      <div key={k.name} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, padding: '6px 8px', background: '#020617', border: '1px solid #1e293b', borderRadius: 8, fontSize: 11 }}>
+                        <span style={{ color: k.revoked ? '#64748b' : '#e2e8f0', textDecoration: k.revoked ? 'line-through' : 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{k.name}</span>
+                        <button onClick={() => handleToggleKey(k.name, !k.revoked)} disabled={adminBusy} style={{ padding: '3px 8px', borderRadius: 6, border: 'none', background: k.revoked ? '#10b981' : '#ef4444', color: '#fff', fontWeight: 800, fontSize: 10, cursor: 'pointer', flexShrink: 0 }}>
+                          {k.revoked ? 'Unblock' : 'Block'}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>
         )}
+        
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 6, marginBottom: 12 }}>
           {CAT_ORDER.map((c, idx) => (
             <button
               key={c}
-              onClick={() => setCat(c)}
+              onClick={() => { setCat(c); setResult(null); setError(''); }}
+
               style={{
                 gridColumn: idx < 3 ? 'span 2' : 'span 3',
                 padding: '8px 4px', borderRadius: 10, fontSize: 12, fontWeight: 700, cursor: 'pointer', textAlign: 'center',
@@ -350,7 +440,8 @@ export default function App() {
           <div style={{ background: '#0f172a', border: `1px solid ${riskColor}66`, borderRadius: 16, padding: 14, marginBottom: 16 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 10 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                {result.risk_level === 'DANGER' ? <ShieldX size={24} color={riskColor} />
+                {result.risk_level === 'DANGEROUS' ? <ShieldX size={24} color={riskColor} />
+                                
                   : result.risk_level === 'SUSPICIOUS' ? <ShieldAlert size={24} color={riskColor} />
                   : <CheckCircle2 size={24} color={riskColor} />}
                 <div>
@@ -379,10 +470,14 @@ export default function App() {
               </div>
             )}
 
-            <div style={{ background: '#070b14', border: '1px solid #1e293b', borderRadius: 11, padding: 10, marginBottom: result.links?.length ? 12 : 0 }}>
-              <div style={{ fontSize: 11.5, fontWeight: 700, color: '#38bdf8', marginBottom: 4 }}>{t.advice}</div>
-              <div style={{ fontSize: 13.5, lineHeight: 1.5, color: '#f1f5f9' }}>{result.advice}</div>
-            </div>
+           <div style={{ background: '#070b14', border: '1px solid #1e293b', borderRadius: 10, padding: 10 }}>
+           <div style={{ fontSize: 11.5, color: '#64748b', marginBottom: 4 }}>{t.advice}</div>
+           <div style={{ fontSize: 13.5, color: '#e2e8f0', lineHeight: 1.45 }}>{result.advice}</div>
+           <div style={{ fontSize: 11, color: '#64748b', marginTop: 8, paddingTop: 6, borderTop: '1px solid #1e293b' }}>
+             AI-assisted analysis — always verify critical links or transactions independently.
+           </div>
+         </div>
+            
 
             {result.links && result.links.length > 0 && (
               <div>
@@ -410,7 +505,8 @@ export default function App() {
             {history.slice(0, 5).map((h) => (
               <button
                 key={h.id}
-                onClick={() => { setText(h.snippet); setCat(h.category); setResult(h.result); }}
+                onClick={() => { setText(h.fullText); setCat(h.category); setResult(h.result); }}
+                
                 style={{
                   width: '100%', textAlign: 'left', background: '#0f172a', border: '1px solid #1e293b',
                   borderRadius: 11, padding: '9px 11px', marginBottom: 6, color: '#cbd5e1', cursor: 'pointer',
@@ -420,7 +516,8 @@ export default function App() {
                 <span style={{ fontSize: 12.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{h.snippet}</span>
                 <span style={{
                   fontSize: 11, fontWeight: 800, flexShrink: 0,
-                  color: h.result.risk_level === 'DANGER' ? '#ef4444' : h.result.risk_level === 'SUSPICIOUS' ? '#f59e0b' : '#10b981'
+                  color: h.result.risk_level === 'DANGEROUS' ? '#ef4444' : h.result.risk_level === 'SUSPICIOUS' ? '#f59e0b' : '#10b981'
+                
                 }}>
                   {h.result.scam_score}%
                 </span>
@@ -453,7 +550,8 @@ export default function App() {
           {legal !== 'none' && (
             <div style={{ textAlign: 'left', background: '#0f172a', border: '1px solid #334155', borderRadius: 12, padding: 11, marginBottom: 10, color: '#cbd5e1', lineHeight: 1.5 }}>
               {legal === 'terms' && 'ATOL Scam & Link Guard Terms: Free tier includes 20 checks/day. Personal ($2.99/mo, 500 checks, up to 2 devices) and Family ($5.99/mo, 2,000 checks, up to 5 devices) are personal-use subscriptions. Automated scraping or key sharing outside tier limits is prohibited.'}
-              {legal === 'privacy' && 'ATOL Scam & Link Guard Privacy Policy: Submitted links and messages are analyzed in real time to detect phishing and fraud. We never sell personal data. Recent scan history is stored locally on your device.'}
+              {legal === 'privacy' && 'Privacy Policy: Submitted text and URLs are transmitted over HTTPS to ATOL servers and AI analysis models solely to generate your real-time verdict. Check history is kept only in temporary session memory and clears on page reload.'}
+              
               {legal === 'refund' && 'ATOL Scam & Link Guard Refund Policy: Digital access keys are delivered immediately upon payment. Full refunds are issued within 48 hours if the service is technically unavailable via support@atolshield.online.'}
             </div>
           )}
