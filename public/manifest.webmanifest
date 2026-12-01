@@ -1,19 +1,22 @@
 {
+  "id": "/",
   "name": "ATOL Scam & Link Guard",
   "short_name": "Scam Guard",
-  "description": "Instant AI check for suspicious links, phishing SMS, fake delivery notices, and online scams.",
+  "description": "Instant AI check for suspicious links, SMS, job offers, and online deals.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#060b19",
   "theme_color": "#060b19",
-  "orientation": "portrait-primary",
+  "orientation": "portrait",
   "icons": [
     {
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
+
 
