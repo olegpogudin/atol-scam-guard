@@ -107,19 +107,26 @@ export async function checkScam(text: string, category: ScamCategory): Promise<S
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(parseApiError(res.status, data));
 
-  const risk = String(data?.risk_level || '').toUpperCase();
+  const rawRisk = String(data?.risk_level || '').toUpperCase().trim();
   const score = Number(data?.scam_score);
-  if (!VALID_RISKS.includes(risk as ScamResult['risk_level']) || !Number.isFinite(score)) {
+  const dangerSet = ['DANGEROUS', 'DANGER', 'HIGH_RISK', 'CRITICAL', 'SCAM', 'MALICIOUS'];
+  const normRisk: ScamResult['risk_level'] | '' =
+    rawRisk === 'SAFE' ? 'SAFE'
+    : rawRisk === 'SUSPICIOUS' || rawRisk === 'MEDIUM' ? 'SUSPICIOUS'
+    : dangerSet.includes(rawRisk) ? 'DANGEROUS'
+    : '';
+  if (!normRisk || !Number.isFinite(score)) {
     throw new Error('Invalid security verdict from server. Please retry.');
   }
   return {
     ...data,
-    risk_level: risk as ScamResult['risk_level'],
+    risk_level: normRisk,
     scam_score: Math.max(0, Math.min(100, Math.round(score))),
     red_flags: Array.isArray(data?.red_flags) ? data.red_flags : [],
     advice: typeof data?.advice === 'string' ? data.advice : '',
   };
 }
+
 
 export interface WhoAmI {
   role: 'ADMIN' | 'PRO' | 'LITE' | 'SG' | 'FREE';
