@@ -154,27 +154,40 @@ export async function adminIssueSgKey(plan: 'sg_personal' | 'sg_family', label: 
   return data.api_key || data.key || JSON.stringify(data);
 }
 
-export async function adminGetOverview(): Promise<{ stats: Record<string, unknown>; keys: AdminKeyItem[] }> {
-  const headers = { 'X-API-Key': getSavedKey() };
-  const [stRes, kRes] = await Promise.all([
-    fetchWithTimeout(`${API_BASE}/api/admin/stats`, { headers }, 25000).catch(() => null),
-    fetchWithTimeout(`${API_BASE}/api/admin/keys`, { headers }, 25000),
-  ]);
-  const stats = stRes && stRes.ok ? await stRes.json().catch(() => ({})) : {};
-  const kData = await kRes.json().catch(() => ({}));
-  if (!kRes.ok) throw new Error(parseApiError(kRes.status, kData));
-  const rawList = Array.isArray(kData) ? kData : (kData.keys || kData.items || []);
-  return { stats, keys: rawList as AdminKeyItem[] };
+export function recordVisit(): void {
+  fetch(`${API_BASE}/api/visit`, { method: 'POST' }).catch(() => {});
 }
 
-export async function adminSetKeyRevoked(name: string, revoked: boolean): Promise<void> {
-  const res = await fetchWithTimeout(`${API_BASE}/api/admin/keys/revoke`, {
+export interface AdminOverview {
+  visits_today: number;
+  visits_total: number;
+  keys: AdminKeyItem[];
+}
+
+export async function adminGetOverview(): Promise<AdminOverview> {
+  const res = await fetchWithTimeout(`${API_BASE}/api/admin/keys`, {
+    headers: { 'X-API-Key': getSavedKey() },
+  }, 25000);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(parseApiError(res.status, data));
+  return {
+    visits_today: Number(data.visits_today) || 0,
+    visits_total: Number(data.visits_total) || 0,
+    keys: Array.isArray(data.keys) ? (data.keys as AdminKeyItem[]) : [],
+  };
+}
+
+export async function adminSetKeyRevoked(name: string, revoke: boolean): Promise<void> {
+  const path = revoke ? '/api/admin/keys/block' : '/api/admin/keys/unblock';
+  const res = await fetchWithTimeout(`${API_BASE}${path}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-API-Key': getSavedKey() },
-    body: JSON.stringify({ name, revoked }),
+    body: JSON.stringify({ name }),
   }, 25000);
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
     throw new Error(parseApiError(res.status, data));
   }
 }
+
+
