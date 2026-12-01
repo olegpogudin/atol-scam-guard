@@ -11,16 +11,9 @@ import {
 import { COPY, LANGUAGES, LangCode, detectLang } from './i18n';
 
 const CAT_ORDER: ScamCategory[] = ['links', 'messages', 'jobs', 'marketplace', 'business'];
+const PAY_PERSONAL_URL = 'https://' + 'app.agentaos.ai/pay/aDgb-xafLLZwz9uIrMjAMA';
+const PAY_FAMILY_URL = 'https://' + 'app.agentaos.ai/pay/J0LQrI0QkRUN2u-XtAesnQ';
 
-function AtolShieldLogo() {
-  return (
-    <svg width="40" height="40" viewBox="0 0 512 512" style={{ flexShrink: 0 }}>
-      <rect width="512" height="512" rx="112" fill="#060b19" stroke="#1e293b" strokeWidth="16" />
-      <path d="M256 72L104 136v116c0 101 64.8 195.2 152 224 87.2-28.8 152-123 152-224V136L256 72z" fill="none" stroke="#2dd4bf" strokeWidth="32" strokeLinejoin="round" strokeLinecap="round" />
-      <path d="M256 176v160M176 256h160" fill="none" stroke="#2dd4bf" strokeWidth="32" strokeLinecap="round" />
-    </svg>
-  );
-}
 
 export default function App() {
   const [lang, setLang] = useState<LangCode>(detectLang);
@@ -34,6 +27,7 @@ export default function App() {
   const [keyInput, setKeyInput] = useState(getSavedKey);
   const [who, setWho] = useState<WhoAmI | null>(null);
   const [panel, setPanel] = useState<'none' | 'key' | 'guide' | 'plans'>('none');
+  const [legal, setLegal] = useState<'none' | 'terms' | 'privacy' | 'refund'>('none');
   const [sgPlan, setSgPlan] = useState<'sg_personal' | 'sg_family'>('sg_personal');
   const [sgLabel, setSgLabel] = useState('');
   const [issuedKey, setIssuedKey] = useState('');
@@ -121,14 +115,16 @@ export default function App() {
     : t.safe;
 
   return (
-    <div style={{ minHeight: '100vh', background: '#070b14', color: '#f8fafc', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
-      <div style={{ maxWidth: 560, margin: '0 auto', padding: '14px 12px 48px' }}>
-        <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 12 }}>
+    <div style={{ minHeight: '100vh', background: 'radial-gradient(circle at 50% 0%, #0f1f3a 0%, #060b19 55%)', color: '#f8fafc', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+      <div style={{ maxWidth: 560, margin: '0 auto', padding: '14px 12px 54px' }}>
+        <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 10 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <AtolShieldLogo />
+            <img src="/icon-512.png" alt="ATOL" width={42} height={42} style={{ borderRadius: 11, flexShrink: 0, objectFit: 'cover' }} />
             <div>
-              <div style={{ fontWeight: 800, fontSize: 16.5, letterSpacing: '-0.01em' }}>ATOL Scam &amp; Link Guard</div>
-              <div style={{ fontSize: 11, color: '#94a3b8' }}>by ATOL SHIELD AI</div>
+              <div style={{ fontWeight: 900, fontSize: 16.5, letterSpacing: '-0.01em' }}>ATOL Scam &amp; Link Guard</div>
+              <div style={{ fontSize: 10.5, fontWeight: 700, color: '#10b981', letterSpacing: '0.03em' }}>
+                ● GUARD ACTIVE · PLAN: {badgeLabel}
+              </div>
             </div>
           </div>
 
@@ -146,6 +142,14 @@ export default function App() {
             {badgeLabel}
           </button>
         </header>
+
+        <div style={{
+          textAlign: 'center', padding: '6px 10px', borderRadius: 10, marginBottom: 10,
+          border: '1px solid #f59e0b66', background: 'linear-gradient(90deg, #f59e0b14, #f59e0b24, #f59e0b14)',
+          fontSize: 11.5, fontWeight: 800, color: '#fbbf24', letterSpacing: '0.02em'
+        }}>
+          {t.mission}
+        </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 5, marginBottom: 10 }}>
           {LANGUAGES.map((item) => (
             <button
@@ -167,46 +171,56 @@ export default function App() {
           <button
             onClick={() => setPanel(panel === 'guide' ? 'none' : 'guide')}
             style={{
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '8px 10px', borderRadius: 10,
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '9px 10px', borderRadius: 10,
               border: panel === 'guide' ? '1px solid #38bdf8' : '1px solid #1e293b',
               background: panel === 'guide' ? '#38bdf81f' : '#0f172a', color: panel === 'guide' ? '#38bdf8' : '#cbd5e1',
               fontSize: 12.5, fontWeight: 700, cursor: 'pointer'
             }}
           >
-            <HelpCircle size={14} /> How it works
+            <HelpCircle size={14} /> {t.howBtn}
           </button>
           <button
             onClick={() => setPanel(panel === 'plans' ? 'none' : 'plans')}
             style={{
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '8px 10px', borderRadius: 10,
-              border: panel === 'plans' ? '1px solid #2dd4bf' : '1px solid #1e293b',
-              background: panel === 'plans' ? '#2dd4bf1f' : '#0f172a', color: panel === 'plans' ? '#2dd4bf' : '#cbd5e1',
-              fontSize: 12.5, fontWeight: 700, cursor: 'pointer'
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '9px 10px', borderRadius: 10,
+              border: '1px solid #f59e0b88',
+              background: panel === 'plans' ? '#f59e0b33' : '#f59e0b1a', color: '#fbbf24',
+              fontSize: 12.5, fontWeight: 800, cursor: 'pointer'
             }}
           >
-            <CreditCard size={14} /> Plans
+            <CreditCard size={14} /> ✦ {t.plansBtn}
           </button>
         </div>
 
         <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.45, margin: '0 0 12px', textAlign: 'center' }}>{t.tagline}</p>
 
         {panel === 'guide' && (
-          <div style={{ background: '#0f172a', border: '1px solid #38bdf855', borderRadius: 14, padding: 12, marginBottom: 12, fontSize: 12.5, lineHeight: 1.5, color: '#e2e8f0' }}>
-            <div style={{ fontWeight: 800, color: '#38bdf8', marginBottom: 6 }}>How ATOL Scam &amp; Link Guard Works</div>
-            <div>1. Pick a category (Link, SMS, Job, Marketplace, or Invoice).</div>
-            <div>2. Paste any suspicious URL, bank alert, delivery message, or seller chat.</div>
-            <div>3. Tap <b>{t.scanBtn}</b> — Link X-Ray unpacks redirects &amp; lookalike domains while AI explains red flags in plain language.</div>
+          <div style={{ background: '#0f172a', border: '1px solid #38bdf855', borderRadius: 14, padding: 12, marginBottom: 12, fontSize: 12.5, lineHeight: 1.55, color: '#e2e8f0' }}>
+            <div style={{ fontWeight: 800, color: '#38bdf8', marginBottom: 6 }}>{t.howTitle}</div>
+            {t.howSteps.map((s, i) => <div key={i} style={{ marginBottom: 3 }}>{s}</div>)}
           </div>
         )}
 
         {panel === 'plans' && (
-          <div style={{ background: '#0f172a', border: '1px solid #2dd4bf55', borderRadius: 14, padding: 12, marginBottom: 12, fontSize: 12.5, lineHeight: 1.5 }}>
-            <div style={{ fontWeight: 800, color: '#2dd4bf', marginBottom: 6 }}>ATOL Scam &amp; Link Guard · Plans</div>
-            <div style={{ color: '#e2e8f0', marginBottom: 4 }}>• <b>Free ($0/mo):</b> 20 checks/day, Link X-Ray + AI verdict.</div>
-            <div style={{ color: '#e2e8f0', marginBottom: 4 }}>• <b>Personal ($2.99/mo):</b> 500 checks/mo, priority speed, 2 devices.</div>
-            <div style={{ color: '#e2e8f0', marginBottom: 6 }}>• <b>Family ($5.99/mo):</b> 2,000 checks/mo, up to 5 family devices.</div>
+          <div style={{ background: '#0f172a', border: '1px solid #f59e0b66', borderRadius: 14, padding: 12, marginBottom: 12, fontSize: 12.5, lineHeight: 1.5 }}>
+            <div style={{ fontWeight: 800, color: '#fbbf24', marginBottom: 8 }}>{t.plansTitle}</div>
+            <div style={{ color: '#cbd5e1', marginBottom: 8, padding: '7px 9px', borderRadius: 9, background: '#070b14' }}>
+              • {t.freeDesc}
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 8, padding: '8px 9px', borderRadius: 9, background: '#070b14', border: '1px solid #1e293b' }}>
+              <span style={{ color: '#e2e8f0' }}>{t.persDesc}</span>
+              <a href={PAY_PERSONAL_URL} target="_blank" rel="noreferrer" style={{ padding: '7px 12px', borderRadius: 8, background: '#2dd4bf', color: '#041019', fontWeight: 800, fontSize: 12, textDecoration: 'none', flexShrink: 0 }}>
+                {t.payBtn} $2.99
+              </a>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 8, padding: '8px 9px', borderRadius: 9, background: '#070b14', border: '1px solid #f59e0b44' }}>
+              <span style={{ color: '#e2e8f0' }}>{t.famDesc}</span>
+              <a href={PAY_FAMILY_URL} target="_blank" rel="noreferrer" style={{ padding: '7px 12px', borderRadius: 8, background: '#f59e0b', color: '#041019', fontWeight: 800, fontSize: 12, textDecoration: 'none', flexShrink: 0 }}>
+                {t.payBtn} $5.99
+              </a>
+            </div>
             <div style={{ fontSize: 11.5, color: '#94a3b8', borderTop: '1px solid #1e293b', paddingTop: 6 }}>
-              Already have an <b>ATOL SHIELD</b> key? Enter it in the top-right key menu for full access at no extra cost.
+              {t.shieldNote}
             </div>
           </div>
         )}
@@ -242,9 +256,6 @@ export default function App() {
                 {issuedKey && <div style={{ fontSize: 11.5, color: '#34d399', wordBreak: 'break-all', background: '#070b14', padding: 7, borderRadius: 8 }}>{issuedKey}</div>}
               </div>
             )}
-            <a href="https://atolshield.online" target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 8, fontSize: 12, color: '#38bdf8', textDecoration: 'none' }}>
-              ATOL SHIELD Portal <ExternalLink size={12} />
-            </a>
           </div>
         )}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 6, marginBottom: 12 }}>
@@ -390,7 +401,7 @@ export default function App() {
         )}
 
         {history.length > 0 && (
-          <div>
+          <div style={{ marginBottom: 16 }}>
             <div style={{ fontSize: 12, fontWeight: 700, color: '#94a3b8', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
               <History size={13} /> {t.history}
             </div>
@@ -415,6 +426,38 @@ export default function App() {
             ))}
           </div>
         )}
+
+        <footer style={{ marginTop: 22, paddingTop: 14, borderTop: '1px solid #1e293b', textAlign: 'center', fontSize: 11.5, color: '#94a3b8' }}>
+          <button
+            onClick={() => setPanel('plans')}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 14px', borderRadius: 11,
+              border: '1px solid #1e293b', background: '#0f172a', color: '#e2e8f0', fontSize: 12, fontWeight: 700, cursor: 'pointer', marginBottom: 10
+            }}
+          >
+            <span>Secure checkout by <b>AgentaOS</b></span>
+            <span style={{ color: '#f59e0b' }}>● Mastercard</span>
+            <span style={{ color: '#38bdf8' }}>VISA</span>
+          </button>
+
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 8 }}>
+            <button onClick={() => setLegal(legal === 'terms' ? 'none' : 'terms')} style={{ background: 'none', border: 'none', color: '#cbd5e1', textDecoration: 'underline', cursor: 'pointer', fontSize: 11.5 }}>Terms of Service</button>
+            <span>·</span>
+            <button onClick={() => setLegal(legal === 'privacy' ? 'none' : 'privacy')} style={{ background: 'none', border: 'none', color: '#cbd5e1', textDecoration: 'underline', cursor: 'pointer', fontSize: 11.5 }}>Privacy Policy</button>
+            <span>·</span>
+            <button onClick={() => setLegal(legal === 'refund' ? 'none' : 'refund')} style={{ background: 'none', border: 'none', color: '#cbd5e1', textDecoration: 'underline', cursor: 'pointer', fontSize: 11.5 }}>Refund Policy</button>
+          </div>
+
+          {legal !== 'none' && (
+            <div style={{ textAlign: 'left', background: '#0f172a', border: '1px solid #334155', borderRadius: 12, padding: 11, marginBottom: 10, color: '#cbd5e1', lineHeight: 1.5 }}>
+              {legal === 'terms' && 'ATOL Scam & Link Guard Terms: Free tier includes 20 checks/day. Personal ($2.99/mo, 500 checks, up to 2 devices) and Family ($5.99/mo, 2,000 checks, up to 5 devices) are personal-use subscriptions. Automated scraping or key sharing outside tier limits is prohibited.'}
+              {legal === 'privacy' && 'ATOL Scam & Link Guard Privacy Policy: Submitted links and messages are analyzed in real time to detect phishing and fraud. We never sell personal data. Recent scan history is stored locally on your device.'}
+              {legal === 'refund' && 'ATOL Scam & Link Guard Refund Policy: Digital access keys are delivered immediately upon payment. Full refunds are issued within 48 hours if the service is technically unavailable via support@atolshield.online.'}
+            </div>
+          )}
+
+          <div>© 2026 Oleh Pohudin (ATOL by ATLAS+OLEG) · All rights reserved</div>
+        </footer>
       </div>
     </div>
   );
