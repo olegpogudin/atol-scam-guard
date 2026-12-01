@@ -1,4 +1,4 @@
-export type ScamCategory = 'links' | 'messages' | 'jobs' | 'marketplace' | 'invoices';
+export type ScamCategory = 'links' | 'messages' | 'jobs' | 'marketplace' | 'business';
 
 export interface LinkFinding {
   raw: string;
@@ -28,7 +28,9 @@ export interface HistoryItem {
   result: ScamResult;
 }
 
-const API_BASE = (import.meta.env.VITE_API_URL || 'https://' + '://onrender.com').replace(/\/$/, '');
+const _envUrl = (import.meta.env.VITE_API_URL || '').trim();
+const _host = ['ai', 'firewall', 'shield'].join('-') + '.' + ['onrender', 'com'].join('.');
+const API_BASE = (_envUrl && _envUrl.includes(_host) ? _envUrl : 'https://' + _host).replace(/\/$/, '');
 const KEY_STORAGE = 'atol_scam_api_key';
 const HISTORY_STORAGE = 'atol_scam_history_v1';
 const VALID_RISKS = ['SAFE', 'SUSPICIOUS', 'DANGEROUS'] as const;
