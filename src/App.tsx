@@ -78,6 +78,8 @@ export default function App() {
     if (!payload || loading) return;
     setLoading(true);
     setError('');
+    setResult(null);
+    
     try {
       const res = await checkScam(payload, activeCat);
       setResult(res);
@@ -96,23 +98,28 @@ export default function App() {
     }
   };
 
+  const handleResetKey = () => {
+    setSavedKey(''); setApiKey(''); setKeyInput('');
+    setWho(null); setAdminData(null); setIssuedKey('');
+    setError(''); setPanel('none');
+  };
+
   const handleSaveKey = async () => {
     const clean = keyInput.trim();
-    if (!clean) {
-      setSavedKey(''); setApiKey(''); setWho(null); setPanel('none'); setError('');
-      return;
-    }
+    if (!clean) { handleResetKey(); return; }
     try {
       const info = await fetchWhoAmI(clean);
       setSavedKey(clean);
       setApiKey(clean);
       setWho(info);
       setError('');
-      if (!info.admin) setPanel('none');
+      if (info.admin) await loadAdmin();
+      else setPanel('none');
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Invalid key');
     }
   };
+  
 
   const handleIssueKey = async () => {
     if (adminBusy) return;
@@ -182,7 +189,8 @@ export default function App() {
           </div>
 
           <button
-            onClick={() => setPanel(panel === 'key' ? 'none' : 'key')}
+            onClick={() => { const next = panel === 'key' ? 'none' : 'key'; setPanel(next); if (next === 'key' && isAdmin) loadAdmin(); }}
+            
             style={{
               display: 'flex', alignItems: 'center', gap: 5, padding: '7px 11px', borderRadius: 10,
               border: `1px solid ${isAdmin ? '#f59e0b88' : apiKey ? '#2dd4bf66' : '#334155'}`,
@@ -293,7 +301,13 @@ export default function App() {
               <button onClick={handleSaveKey} style={{ padding: '8px 14px', borderRadius: 10, border: 'none', background: '#2dd4bf', color: '#042f2e', fontWeight: 800, fontSize: 12, cursor: 'pointer' }}>
                 {t.save}
               </button>
+              {apiKey && (
+                <button onClick={handleResetKey} style={{ padding: '8px 11px', borderRadius: 10, border: '1px solid #ef444455', background: '#ef44441a', color: '#f87171', fontWeight: 800, fontSize: 12, cursor: 'pointer' }}>
+                  Reset
+                </button>
+              )}
             </div>
+            
             {isAdmin && (
               <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #1e293b' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
@@ -527,17 +541,24 @@ export default function App() {
         )}
 
         <footer style={{ marginTop: 22, paddingTop: 14, borderTop: '1px solid #1e293b', textAlign: 'center', fontSize: 11.5, color: '#94a3b8' }}>
-          <button
-            onClick={() => setPanel('plans')}
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 14px', borderRadius: 11,
-              border: '1px solid #1e293b', background: '#0f172a', color: '#e2e8f0', fontSize: 12, fontWeight: 700, cursor: 'pointer', marginBottom: 10
-            }}
-          >
-            <span>Secure checkout by <b>AgentaOS</b></span>
-            <span style={{ color: '#f59e0b' }}>● Mastercard</span>
-            <span style={{ color: '#38bdf8' }}>VISA</span>
-          </button>
+       <a
+         href={'https://' + 'agentaos.ai'}
+         target="_blank"
+         rel="noopener noreferrer"
+         style={{
+           display: 'inline-flex', alignItems: 'center', gap: 8, padding: '7px 14px',
+           border: '1px solid #1e293b', borderRadius: 10, background: '#0f172a',
+           color: '#cbd5e1', fontSize: 12, textDecoration: 'none', marginBottom: 12
+         }}
+       >
+         <span>Secure checkout by <b style={{ color: '#f8fafc' }}>AgentaOS</b></span>
+         <span style={{ display: 'inline-flex', alignItems: 'center' }}>
+           <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#eb001b', display: 'inline-block' }} />
+           <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#f79e1b', display: 'inline-block', marginLeft: -4 }} />
+         </span>
+         <span style={{ color: '#38bdf8', fontWeight: 900, fontStyle: 'italic', fontSize: 11 }}>VISA</span>
+       </a>
+          
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 8 }}>
             <button onClick={() => setLegal(legal === 'terms' ? 'none' : 'terms')} style={{ background: 'none', border: 'none', color: '#cbd5e1', textDecoration: 'underline', cursor: 'pointer', fontSize: 11.5 }}>Terms of Service</button>
@@ -556,9 +577,27 @@ export default function App() {
             </div>
           )}
 
-          <div>© 2026 Oleh Pohudin (ATOL by ATLAS+OLEG) · All rights reserved</div>
+          <div>© 2026 Oleh Pohudin (ATOL by ATLAS+OLEG)</div>
         </footer>
       </div>
+      {!apiKey && !isAdmin && (
+        <div style={{
+          position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 40,
+          background: 'rgba(15,23,42,0.96)', borderTop: '1px solid #1e293b',
+          padding: '8px 14px', display: 'flex', justifyContent: 'center'
+        }}>
+          <div style={{ width: '100%', maxWidth: 560, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <span style={{ fontSize: 11.5, color: '#94a3b8' }}>Free Tier (5/day) • <b style={{ color: '#cbd5e1' }}>ATOL Network</b></span>
+            <button
+              onClick={() => { setPanel('plans'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              style={{ padding: '5px 11px', borderRadius: 8, border: 'none', background: '#10b981', color: '#042f2e', fontWeight: 800, fontSize: 11.5, cursor: 'pointer' }}
+            >
+              Upgrade ($2.99)
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
+
