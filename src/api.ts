@@ -1,4 +1,4 @@
-export type ScamCategory = 'links' | 'messages' | 'jobs' | 'marketplace' | 'business';
+export type ScamCategory = 'links' | 'messages' | 'jobs' | 'marketplace' | 'invoices';
 
 export interface LinkFinding {
   raw: string;
@@ -9,7 +9,7 @@ export interface LinkFinding {
 }
 
 export interface ScamResult {
-  risk_level: 'SAFE' | 'SUSPICIOUS' | 'DANGER';
+  risk_level: 'SAFE' | 'SUSPICIOUS' | 'DANGEROUS';
   scam_score: number;
   scam_type: string;
   red_flags: string[];
@@ -23,20 +23,18 @@ export interface HistoryItem {
   id: string;
   ts: number;
   snippet: string;
+  fullText: string;
   category: ScamCategory;
   result: ScamResult;
 }
 
-const API_BASE = (import.meta.env.VITE_API_URL || 'https://ai-firewall-shield.onrender.com').replace(/\/$/, '');
+const API_BASE = (import.meta.env.VITE_API_URL || 'https://' + '://onrender.com').replace(/\/$/, '');
 const KEY_STORAGE = 'atol_scam_api_key';
-const HISTORY_STORAGE = 'atol_scam_history';
+const HISTORY_STORAGE = 'atol_scam_history_v1';
+const VALID_RISKS = ['SAFE', 'SUSPICIOUS', 'DANGEROUS'] as const;
 
 export function getSavedKey(): string {
-  try {
-    return localStorage.getItem(KEY_STORAGE) || '';
-  } catch {
-    return '';
-  }
+  try { return localStorage.getItem(KEY_STORAGE) || ''; } catch { return ''; }
 }
 
 export function setSavedKey(key: string): void {
@@ -51,43 +49,76 @@ export function loadHistory(): HistoryItem[] {
   try {
     const raw = localStorage.getItem(HISTORY_STORAGE);
     return raw ? (JSON.parse(raw) as HistoryItem[]) : [];
-  } catch {
-    return [];
-  }
+  } catch { return []; }
 }
 
-export function saveToHistory(snippet: string, category: ScamCategory, result: ScamResult): HistoryItem[] {
+export function saveToHistory(text: string, category: ScamCategory, result: ScamResult): HistoryItem[] {
+  const clean = text.trim();
   const item: HistoryItem = {
-    id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
     ts: Date.now(),
-    snippet: snippet.trim().slice(0, 140),
+    snippet: clean.slice(0, 140),
+    fullText: clean,
     category,
-    result
+    result,
   };
   const next = [item, ...loadHistory()].slice(0, 15);
-  try {
-    localStorage.setItem(HISTORY_STORAGE, JSON.stringify(next));
-  } catch {}
+  try { localStorage.setItem(HISTORY_STORAGE, JSON.stringify(next)); } catch {}
   return next;
 }
 
-export async function checkScam(text: string, category: ScamCategory, lang: string): Promise<ScamResult> {
+function parseApiError(status: number, data: unknown): string {
+  if (status === 429) return 'Quota limit exceeded (429). Upgrade plan or try later.';
+  const d = (data as { detail?: unknown })?.detail;
+  if (typeof d === 'string' && d) return d;
+  if (Array.isArray(d) && d.length > 0) {
+    return d.map((e: { msg?: string }) => e?.msg || JSON.stringify(e)).join('; ');
+  }
+  return `Server error (${status})`;
+}
+
+async function fetchWithTimeout(url: string, init: RequestInit, ms = 65000): Promise<Response> {
+  const ctrl = new AbortController();
+  const id = setTimeout(() => ctrl.abort(), ms);
+  try {
+    return await fetch(url, { ...init, signal: ctrl.signal });
+  } catch (err) {
+    if ((err as Error)?.name === 'AbortError') {
+      throw new Error('Request timeout (65s). Server is waking up — please retry.');
+    }
+    throw err;
+  } finally {
+    clearTimeout(id);
+  }
+}
+
+export async function checkScam(text: string, category: ScamCategory): Promise<ScamResult> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   const key = getSavedKey();
   if (key) headers['X-API-Key'] = key;
 
-  const res = await fetch(`${API_BASE}/api/scam-guard/check`, {
+  const res = await fetchWithTimeout(`${API_BASE}/api/scam-guard/check`, {
     method: 'POST',
     headers,
-    body: JSON.stringify({ text, category, lang })
+    body: JSON.stringify({ text, category }),
   });
-
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.detail || `Server error (${res.status})`);
+  if (!res.ok) throw new Error(parseApiError(res.status, data));
+
+  const risk = String(data?.risk_level || '').toUpperCase();
+  const score = Number(data?.scam_score);
+  if (!VALID_RISKS.includes(risk as ScamResult['risk_level']) || !Number.isFinite(score)) {
+    throw new Error('Invalid security verdict from server. Please retry.');
   }
-  return data as ScamResult;
+  return {
+    ...data,
+    risk_level: risk as ScamResult['risk_level'],
+    scam_score: Math.max(0, Math.min(100, Math.round(score))),
+    red_flags: Array.isArray(data?.red_flags) ? data.red_flags : [],
+    advice: typeof data?.advice === 'string' ? data.advice : '',
+  };
 }
+
 export interface WhoAmI {
   role: 'ADMIN' | 'PRO' | 'LITE' | 'SG' | 'FREE';
   name: string;
@@ -98,21 +129,52 @@ export async function fetchWhoAmI(overrideKey?: string): Promise<WhoAmI> {
   const headers: Record<string, string> = {};
   const key = (overrideKey ?? getSavedKey()).trim();
   if (key) headers['X-API-Key'] = key;
-  const res = await fetch(`${API_BASE}/api/whoami`, { headers });
+  const res = await fetchWithTimeout(`${API_BASE}/api/whoami`, { headers }, 25000);
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.detail || `Key error (${res.status})`);
+  if (!res.ok) throw new Error(parseApiError(res.status, data));
   return data as WhoAmI;
+}
+
+export interface AdminKeyItem {
+  name: string;
+  api_key: string;
+  revoked?: boolean;
 }
 
 export async function adminIssueSgKey(plan: 'sg_personal' | 'sg_family', label: string): Promise<string> {
   const key = getSavedKey();
-  const name = `${plan}:${label.trim() || Date.now()}`;
-  const res = await fetch(`${API_BASE}/api/admin/keys`, {
+  const name = `${plan}:${label.trim() || 'manual'}`;
+  const res = await fetchWithTimeout(`${API_BASE}/api/admin/keys`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-API-Key': key },
-    body: JSON.stringify({ name })
-  });
+    body: JSON.stringify({ name }),
+  }, 25000);
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.detail || `Admin error (${res.status})`);
+  if (!res.ok) throw new Error(parseApiError(res.status, data));
   return data.api_key || data.key || JSON.stringify(data);
+}
+
+export async function adminGetOverview(): Promise<{ stats: Record<string, unknown>; keys: AdminKeyItem[] }> {
+  const headers = { 'X-API-Key': getSavedKey() };
+  const [stRes, kRes] = await Promise.all([
+    fetchWithTimeout(`${API_BASE}/api/admin/stats`, { headers }, 25000).catch(() => null),
+    fetchWithTimeout(`${API_BASE}/api/admin/keys`, { headers }, 25000),
+  ]);
+  const stats = stRes && stRes.ok ? await stRes.json().catch(() => ({})) : {};
+  const kData = await kRes.json().catch(() => ({}));
+  if (!kRes.ok) throw new Error(parseApiError(kRes.status, kData));
+  const rawList = Array.isArray(kData) ? kData : (kData.keys || kData.items || []);
+  return { stats, keys: rawList as AdminKeyItem[] };
+}
+
+export async function adminSetKeyRevoked(name: string, revoked: boolean): Promise<void> {
+  const res = await fetchWithTimeout(`${API_BASE}/api/admin/keys/revoke`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-API-Key': getSavedKey() },
+    body: JSON.stringify({ name, revoked }),
+  }, 25000);
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(parseApiError(res.status, data));
+  }
 }
