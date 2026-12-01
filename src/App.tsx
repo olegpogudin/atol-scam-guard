@@ -22,7 +22,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState<ScamResult | null>(null);
-  const [history, setHistory] = useState<HistoryItem[]>(loadHistory);
+  const [history, setHistory] = useState<HistoryItem[]>([]);
   const [apiKey, setApiKey] = useState(getSavedKey);
   const [keyInput, setKeyInput] = useState(getSavedKey);
   const [who, setWho] = useState<WhoAmI | null>(null);
@@ -62,7 +62,8 @@ export default function App() {
     try {
       const res = await checkScam(payload, cat, lang);
       setResult(res);
-      setHistory(saveToHistory(payload, cat, res));
+      setHistory((prev) => [{ id: `${Date.now()}`, ts: Date.now(), snippet: payload.slice(0, 140), category: cat, result: res }, ...prev].slice(0, 15));
+      
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Request failed');
     } finally {
@@ -121,7 +122,8 @@ export default function App() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <img src="/icon-512.png" alt="ATOL" width={42} height={42} style={{ borderRadius: 11, flexShrink: 0, objectFit: 'cover' }} />
             <div>
-              <div style={{ fontWeight: 900, fontSize: 16.5, letterSpacing: '-0.01em' }}>ATOL Scam &amp; Link Guard</div>
+              <div style={{ fontWeight: 900, fontSize: 16.5, letterSpacing: '-0.01em', color: '#34d399' }}>ATOL Scam &amp; Link Guard</div>
+              
               <div style={{ fontSize: 10.5, fontWeight: 700, color: '#10b981', letterSpacing: '0.03em' }}>
                 ● GUARD ACTIVE · PLAN: {badgeLabel}
               </div>
