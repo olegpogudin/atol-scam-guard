@@ -18,7 +18,18 @@ export const LANGUAGES: { code: LangCode; label: string }[] = [
 ];
 
 export interface CopyPack {
+  mission: string;
   tagline: string;
+  howBtn: string;
+  plansBtn: string;
+  howTitle: string;
+  howSteps: [string, string, string];
+  plansTitle: string;
+  freeDesc: string;
+  persDesc: string;
+  famDesc: string;
+  payBtn: string;
+  shieldNote: string;
   placeholder: string;
   paste: string;
   clear: string;
@@ -37,7 +48,6 @@ export interface CopyPack {
   proKey: string;
   proHint: string;
   save: string;
-  getPro: string;
   cats: Record<ScamCategory, string>;
   sampleScam: string;
   sampleSafe: string;
@@ -45,7 +55,22 @@ export interface CopyPack {
 
 export const COPY: Record<LangCode, CopyPack> = {
   en: {
+    mission: 'YOUR CYBERSECURITY — our mission',
     tagline: 'Check links, SMS, jobs & marketplace deals before you click or pay',
+    howBtn: 'How it works',
+    plansBtn: 'Plans',
+    howTitle: 'How ATOL Scam & Link Guard Works',
+    howSteps: [
+      '1. Pick a category (Link, SMS, Job, Marketplace, or Invoice).',
+      '2. Paste any suspicious URL, bank alert, delivery SMS, or seller message.',
+      '3. Tap Check Now — Link X-Ray unpacks redirects & lookalike domains while AI explains red flags.'
+    ],
+    plansTitle: 'ATOL Scam & Link Guard · Plans',
+    freeDesc: 'Free ($0/mo): 20 checks/day, Link X-Ray + AI verdict.',
+    persDesc: 'Personal ($2.99/mo): 500 checks/mo, priority speed, up to 2 devices.',
+    famDesc: 'Family ($5.99/mo): 2,000 checks/mo, up to 5 family devices.',
+    payBtn: 'Pay',
+    shieldNote: 'Already have an ATOL SHIELD key? Enter it in the key menu for full access at no extra cost.',
     placeholder: 'Paste a suspicious link, SMS, bank alert, job offer, or seller message...',
     paste: 'Paste',
     clear: 'Clear',
@@ -61,16 +86,30 @@ export const COPY: Record<LangCode, CopyPack> = {
     advice: 'What You Should Do',
     linkXray: 'Link X-Ray',
     history: 'Recent Checks',
-    proKey: 'ATOL Pro Key',
-    proHint: 'Free: 20 checks/day. Enter an ATOL SHIELD key for higher limits.',
+    proKey: 'Access Key',
+    proHint: 'Free: 20 checks/day. Enter your ATOL Scam Guard or ATOL SHIELD key.',
     save: 'Save',
-    getPro: 'Get Pro Key',
     cats: { links: 'Link / URL', messages: 'SMS / Chat', jobs: 'Job Offer', marketplace: 'Buy / Sell', business: 'Invoice / Biz' },
     sampleScam: 'URGENT: Your parcel #88412 is held at customs. Pay $2.99 fee now via http://dhl-express-verify.top or it returns today.',
     sampleSafe: 'Hi Alex, your order #4920 has shipped! Track it anytime in your official Amazon account under Your Orders.'
   },
   uk: {
+    mission: 'ВАША КІБЕРБЕЗПЕКА — наша місія',
     tagline: 'Перевірте посилання, СМС, вакансію чи угоду перед оплатою або кліком',
+    howBtn: 'Як це працює',
+    plansBtn: 'Тарифи',
+    howTitle: 'Як працює ATOL Scam & Link Guard',
+    howSteps: [
+      '1. Оберіть категорію (Посилання, СМС, Вакансія, Покупки або Рахунок).',
+      '2. Вставте підозрілий лінк, СМС від банку, пошти чи повідомлення продавця.',
+      '3. Натисніть Перевірити — рентген розкриє редиректи й підробні домени, а ШІ пояснить ризики.'
+    ],
+    plansTitle: 'ATOL Scam & Link Guard · Тарифи',
+    freeDesc: 'Free ($0/міс): 20 перевірок/день, рентген посилань + ШІ-вердикт.',
+    persDesc: 'Personal ($2.99/міс): 500 перевірок/міс, пріоритетна швидкість, до 2 пристроїв.',
+    famDesc: 'Family ($5.99/міс): 2 000 перевірок/міс, до 5 сімейних пристроїв.',
+    payBtn: 'Оплатити',
+    shieldNote: 'Вже маєте ключ ATOL SHIELD? Введіть його у меню ключа для повного доступу без доплат.',
     placeholder: 'Вставте підозріле посилання, СМС від банку, вакансію або повідомлення продавця...',
     paste: 'Вставити',
     clear: 'Очистити',
@@ -86,16 +125,30 @@ export const COPY: Record<LangCode, CopyPack> = {
     advice: 'Що робити далі',
     linkXray: 'Рентген посилань',
     history: 'Історія перевірок',
-    proKey: 'Ключ ATOL Pro',
-    proHint: 'Безкоштовно: 20 перевірок/день. Введіть ключ ATOL SHIELD для розширення ліміту.',
+    proKey: 'Ключ доступу',
+    proHint: 'Безкоштовно: 20 перевірок/день. Введіть ключ ATOL Scam Guard або ATOL SHIELD.',
     save: 'Зберегти',
-    getPro: 'Отримати ключ',
     cats: { links: 'Посилання', messages: 'СМС / Чат', jobs: 'Вакансія', marketplace: 'Покупки / OLX', business: 'Рахунок / Бізнес' },
     sampleScam: 'УВАГА! Вашу посилку №88412 затримано. Сплатіть мито 45 грн за посиланням http://ukrposhta-pay-id.top інакше повернення.',
     sampleSafe: 'Вітаємо! Ваше замовлення №4920 передано курʼєру. Відстежити статус можна в офіційному додатку Нової Пошти.'
   },
   pl: {
+    mission: 'TWOJE CYBERBEZPIECZEŃSTWO — nasza misja',
     tagline: 'Sprawdź link, SMS, ofertę pracy lub ogłoszenie zanim klikniesz lub zapłacisz',
+    howBtn: 'Jak to działa',
+    plansBtn: 'Plany',
+    howTitle: 'Jak działa ATOL Scam & Link Guard',
+    howSteps: [
+      '1. Wybierz kategorię (Link, SMS, Praca, Zakupy lub Faktura).',
+      '2. Wklej podejrzany link, SMS z banku, dostawy lub wiadomość od sprzedawcy.',
+      '3. Kliknij Sprawdź teraz — prześwietlimy przekierowania i fałszywe domeny z pomocą AI.'
+    ],
+    plansTitle: 'ATOL Scam & Link Guard · Plany',
+    freeDesc: 'Free ($0/mies.): 20 sprawdzeń/dzień, prześwietlenie linków + werdykt AI.',
+    persDesc: 'Personal ($2.99/mies.): 500 sprawdzeń/mies., priorytet, do 2 urządzeń.',
+    famDesc: 'Family ($5.99/mies.): 2 000 sprawdzeń/mies., do 5 urządzeń rodzinnych.',
+    payBtn: 'Zapłać',
+    shieldNote: 'Masz już klucz ATOL SHIELD? Wpisz go w menu klucza, aby uzyskać pełny dostęp bez dopłat.',
     placeholder: 'Wklej podejrzany link, SMS z banku, ofertę pracy lub wiadomość od sprzedawcy...',
     paste: 'Wklej',
     clear: 'Wyczyść',
@@ -111,16 +164,30 @@ export const COPY: Record<LangCode, CopyPack> = {
     advice: 'Co powinieneś zrobić',
     linkXray: 'Prześwietlenie linków',
     history: 'Ostatnie sprawdzenia',
-    proKey: 'Klucz ATOL Pro',
-    proHint: 'Darmowy: 20 sprawdzeń/dzień. Wpisz klucz ATOL SHIELD, aby zwiększyć limit.',
+    proKey: 'Klucz dostępu',
+    proHint: 'Darmowy: 20 sprawdzeń/dzień. Wpisz klucz ATOL Scam Guard lub ATOL SHIELD.',
     save: 'Zapisz',
-    getPro: 'Kup klucz Pro',
     cats: { links: 'Link / URL', messages: 'SMS / Czat', jobs: 'Oferta pracy', marketplace: 'Zakupy / OLX', business: 'Faktura / Firma' },
     sampleScam: 'PILNE: Twoja paczka nr 88412 została wstrzymana. Dopłać 8,50 PLN tutaj: http://inpost-paczka-oplata.xyz aby uniknąć zwrotu.',
     sampleSafe: 'Cześć! Twoje zamówienie nr 4920 zostało wysłane. Szczegóły znajdziesz w oficjalnej aplikacji Allegro w zakładce Moje zakupy.'
   },
   ru: {
+    mission: 'ВАША КИБЕРБЕЗОПАСНОСТЬ — наша миссия',
     tagline: 'Проверьте ссылку, СМС, вакансию или сделку перед кликом и оплатой',
+    howBtn: 'Как это работает',
+    plansBtn: 'Тарифы',
+    howTitle: 'Как работает ATOL Scam & Link Guard',
+    howSteps: [
+      '1. Выберите категорию (Ссылка, СМС, Вакансия, Покупки или Счёт).',
+      '2. Вставьте подозрительный линк, СМС от банка, доставки или сообщение продавца.',
+      '3. Нажмите Проверить — рентген раскроет редиректы и поддельные домены, а ИИ объяснит риски.'
+    ],
+    plansTitle: 'ATOL Scam & Link Guard · Тарифы',
+    freeDesc: 'Free ($0/мес): 20 проверок/день, рентген ссылок + ИИ-вердикт.',
+    persDesc: 'Personal ($2.99/мес): 500 проверок/мес, приоритетная скорость, до 2 устройств.',
+    famDesc: 'Family ($5.99/мес): 2 000 проверок/мес, до 5 семейных устройств.',
+    payBtn: 'Оплатить',
+    shieldNote: 'Уже есть ключ ATOL SHIELD? Введите его в меню ключа для полного доступа без доплат.',
     placeholder: 'Вставьте подозрительную ссылку, СМС, письмо банка, вакансию или сообщение продавца...',
     paste: 'Вставить',
     clear: 'Очистить',
@@ -136,16 +203,30 @@ export const COPY: Record<LangCode, CopyPack> = {
     advice: 'Что делать дальше',
     linkXray: 'Рентген ссылок',
     history: 'История проверок',
-    proKey: 'Ключ ATOL Pro',
-    proHint: 'Бесплатно: 20 проверок/день. Введите ключ ATOL SHIELD для снятия лимитов.',
+    proKey: 'Ключ доступа',
+    proHint: 'Бесплатно: 20 проверок/день. Введите ключ ATOL Scam Guard или ATOL SHIELD.',
     save: 'Сохранить',
-    getPro: 'Получить ключ',
     cats: { links: 'Ссылка / URL', messages: 'СМС / Чат', jobs: 'Вакансия', marketplace: 'Покупки / Сделки', business: 'Счёт / Бизнес' },
     sampleScam: 'СРОЧНО: Ваша посылка №88412 задержана. Оплатите сбор $2.99 по ссылке http://dhl-express-verify.top или она вернётся сегодня.',
     sampleSafe: 'Здравствуйте! Ваш заказ №4920 передан в доставку. Отследить посылку можно в личном кабинете официального приложения.'
   },
   de: {
+    mission: 'IHRE CYBERSICHERHEIT — unsere Mission',
     tagline: 'Prüfen Sie Links, SMS, Jobangebote & Kleinanzeigen vor Klick oder Zahlung',
+    howBtn: 'So funktioniert’s',
+    plansBtn: 'Tarife',
+    howTitle: 'So funktioniert ATOL Scam & Link Guard',
+    howSteps: [
+      '1. Wählen Sie eine Kategorie (Link, SMS, Job, Marktplatz oder Rechnung).',
+      '2. Fügen Sie einen verdächtigen Link, eine Bank-SMS oder Verkäufer-Nachricht ein.',
+      '3. Tippen Sie auf Jetzt prüfen — Link-Röntgen prüft Weiterleitungen und KI erklärt Warnsignale.'
+    ],
+    plansTitle: 'ATOL Scam & Link Guard · Tarife',
+    freeDesc: 'Free ($0/Mon.): 20 Prüfungen/Tag, Link-Röntgen + KI-Urteil.',
+    persDesc: 'Personal ($2.99/Mon.): 500 Prüfungen/Mon., volle Geschwindigkeit, bis zu 2 Geräte.',
+    famDesc: 'Family ($5.99/Mon.): 2.000 Prüfungen/Mon., bis zu 5 Familiengeräte.',
+    payBtn: 'Bezahlen',
+    shieldNote: 'Sie haben bereits einen ATOL SHIELD-Schlüssel? Geben Sie ihn im Schlüssel-Menü für vollen Zugriff ein.',
     placeholder: 'Verdächtigen Link, SMS, Bank-Nachricht, Jobangebot oder Käufer-Chat einfügen...',
     paste: 'Einfügen',
     clear: 'Löschen',
@@ -161,16 +242,30 @@ export const COPY: Record<LangCode, CopyPack> = {
     advice: 'Empfohlene Schritte',
     linkXray: 'Link-Röntgen',
     history: 'Letzte Prüfungen',
-    proKey: 'ATOL Pro-Schlüssel',
-    proHint: 'Gratis: 20 Prüfungen/Tag. ATOL SHIELD-Schlüssel für höhere Limits eingeben.',
+    proKey: 'Zugangsschlüssel',
+    proHint: 'Gratis: 20 Prüfungen/Tag. ATOL Scam Guard oder ATOL SHIELD Schlüssel eingeben.',
     save: 'Speichern',
-    getPro: 'Pro-Schlüssel holen',
     cats: { links: 'Link / URL', messages: 'SMS / Chat', jobs: 'Jobangebot', marketplace: 'Marktplatz', business: 'Rechnung' },
     sampleScam: 'DRINGEND: Ihr Paket #88412 liegt beim Zoll. Zahlen Sie jetzt 2,99 € unter http://dhl-paket-zoll.top sonst Rücksendung.',
     sampleSafe: 'Hallo, Ihre Bestellung #4920 wurde versandt! Den Status sehen Sie jederzeit in Ihrem offiziellen Amazon-Konto.'
   },
   fr: {
+    mission: 'VOTRE CYBERSÉCURITÉ — notre mission',
     tagline: 'Vérifiez liens, SMS, offres d’emploi et annonces avant de cliquer ou payer',
+    howBtn: 'Fonctionnement',
+    plansBtn: 'Tarifs',
+    howTitle: 'Comment fonctionne ATOL Scam & Link Guard',
+    howSteps: [
+      '1. Choisissez une catégorie (Lien, SMS, Emploi, Achat/Vente ou Facture).',
+      '2. Collez un lien suspect, un SMS bancaire ou un message d’un vendeur.',
+      '3. Appuyez sur Vérifier — l’analyse dévoile les redirections et l’IA explique les risques.'
+    ],
+    plansTitle: 'ATOL Scam & Link Guard · Tarifs',
+    freeDesc: 'Free (0 $/mois) : 20 analyses/jour, rayon X des liens + verdict IA.',
+    persDesc: 'Personal (2,99 $/mois) : 500 analyses/mois, priorité, jusqu’à 2 appareils.',
+    famDesc: 'Family (5,99 $/mois) : 2 000 analyses/mois, jusqu’à 5 appareils familiaux.',
+    payBtn: 'Payer',
+    shieldNote: 'Vous avez déjà une clé ATOL SHIELD ? Entrez-la dans le menu clé pour un accès complet sans surcoût.',
     placeholder: 'Collez un lien suspect, un SMS, une alerte bancaire, une offre d’emploi ou un message...',
     paste: 'Coller',
     clear: 'Effacer',
@@ -186,16 +281,30 @@ export const COPY: Record<LangCode, CopyPack> = {
     advice: 'Que faire maintenant',
     linkXray: 'Rayon X des liens',
     history: 'Vérifications récentes',
-    proKey: 'Clé ATOL Pro',
-    proHint: 'Gratuit : 20 analyses/jour. Entrez une clé ATOL SHIELD pour plus de crédits.',
+    proKey: 'Clé d’accès',
+    proHint: 'Gratuit : 20 analyses/jour. Entrez votre clé ATOL Scam Guard ou ATOL SHIELD.',
     save: 'Enregistrer',
-    getPro: 'Obtenir une clé',
     cats: { links: 'Lien / URL', messages: 'SMS / Chat', jobs: 'Emploi', marketplace: 'Achat / Vente', business: 'Facture / Pro' },
     sampleScam: 'URGENT : Votre colis #88412 est bloqué. Réglez 2,99 € sur http://colissimo-suivi-frais.top avant retour à l’expéditeur.',
     sampleSafe: 'Bonjour, votre commande #4920 a été expédiée. Suivez-la à tout moment depuis votre espace client officiel.'
   },
-    es: {
+  es: {
+    mission: 'TU CIBERSEGURIDAD — nuestra misión',
     tagline: 'Verifica enlaces, SMS, empleos y ofertas antes de hacer clic o pagar',
+    howBtn: 'Cómo funciona',
+    plansBtn: 'Planes',
+    howTitle: 'Cómo funciona ATOL Scam & Link Guard',
+    howSteps: [
+      '1. Elige una categoría (Enlace, SMS, Empleo, Compra/Venta o Factura).',
+      '2. Pega cualquier URL sospechosa, SMS bancario o mensaje de un vendedor.',
+      '3. Pulsa Verificar ahora — analizamos redirecciones y la IA explica las señales de alerta.'
+    ],
+    plansTitle: 'ATOL Scam & Link Guard · Planes',
+    freeDesc: 'Free ($0/mes): 20 análisis/día, rayos X de enlaces + veredicto IA.',
+    persDesc: 'Personal ($2.99/mes): 500 análisis/mes, velocidad prioritaria, hasta 2 dispositivos.',
+    famDesc: 'Family ($5.99/mes): 2.000 análisis/mes, hasta 5 dispositivos familiares.',
+    payBtn: 'Pagar',
+    shieldNote: '¿Ya tienes una clave ATOL SHIELD? Ingrésala en el menú de clave para acceso total sin costo adicional.',
     placeholder: 'Pega un enlace sospechoso, SMS, alerta bancaria, oferta de empleo o mensaje...',
     paste: 'Pegar',
     clear: 'Borrar',
@@ -211,16 +320,30 @@ export const COPY: Record<LangCode, CopyPack> = {
     advice: 'Qué debes hacer',
     linkXray: 'Rayos X de enlaces',
     history: 'Historial reciente',
-    proKey: 'Clave ATOL Pro',
-    proHint: 'Gratis: 20 análisis/día. Ingresa una clave ATOL SHIELD para ampliar límites.',
+    proKey: 'Clave de acceso',
+    proHint: 'Gratis: 20 análisis/día. Ingresa tu clave ATOL Scam Guard o ATOL SHIELD.',
     save: 'Guardar',
-    getPro: 'Obtener clave',
     cats: { links: 'Enlace / URL', messages: 'SMS / Chat', jobs: 'Empleo', marketplace: 'Compra / Venta', business: 'Factura / Empresa' },
     sampleScam: 'URGENTE: Su paquete #88412 está retenido. Pague 2,99 € en http://correos-envio-tasa.top o será devuelto hoy.',
     sampleSafe: 'Hola, tu pedido #4920 ha sido enviado. Puedes seguirlo en cualquier momento desde tu cuenta oficial de Amazon.'
   },
   it: {
+    mission: 'LA TUA CYBERSICUREZZA — la nostra missione',
     tagline: 'Controlla link, SMS, offerte di lavoro e annunci prima di cliccare o pagare',
+    howBtn: 'Come funziona',
+    plansBtn: 'Piani',
+    howTitle: 'Come funziona ATOL Scam & Link Guard',
+    howSteps: [
+      '1. Scegli una categoria (Link, SMS, Lavoro, Acquisti o Fattura).',
+      '2. Incolla un link sospetto, un SMS bancario o un messaggio di un venditore.',
+      '3. Tocca Controlla ora — analizziamo i reindirizzamenti e l’IA spiega i rischi.'
+    ],
+    plansTitle: 'ATOL Scam & Link Guard · Piani',
+    freeDesc: 'Free ($0/mese): 20 controlli/giorno, raggi X dei link + verdetto IA.',
+    persDesc: 'Personal ($2.99/mese): 500 controlli/mese, velocità prioritaria, fino a 2 dispositivi.',
+    famDesc: 'Family ($5.99/mese): 2.000 controlli/mese, fino a 5 dispositivi familiari.',
+    payBtn: 'Paga',
+    shieldNote: 'Hai già una chiave ATOL SHIELD? Inseriscila nel menu chiave per accesso completo senza costi extra.',
     placeholder: 'Incolla un link sospetto, SMS, avviso bancario, offerta di lavoro o messaggio...',
     paste: 'Incolla',
     clear: 'Cancella',
@@ -236,16 +359,30 @@ export const COPY: Record<LangCode, CopyPack> = {
     advice: 'Cosa dovresti fare',
     linkXray: 'Raggi X dei link',
     history: 'Controlli recenti',
-    proKey: 'Chiave ATOL Pro',
-    proHint: 'Gratis: 20 controlli/giorno. Inserisci una chiave ATOL SHIELD per limiti maggiori.',
+    proKey: 'Chiave di accesso',
+    proHint: 'Gratis: 20 controlli/giorno. Inserisci la tua chiave ATOL Scam Guard o ATOL SHIELD.',
     save: 'Salva',
-    getPro: 'Ottieni chiave',
     cats: { links: 'Link / URL', messages: 'SMS / Chat', jobs: 'Lavoro', marketplace: 'Acquisti / Usato', business: 'Fattura / Azienda' },
     sampleScam: 'URGENTE: Il tuo pacco #88412 è bloccato. Paga 2,99 € su http://poste-consegna-tassa.top per evitare il reso.',
     sampleSafe: 'Ciao, il tuo ordine #4920 è stato spedito! Puoi tracciarlo in qualsiasi momento dal tuo account ufficiale Amazon.'
   },
   ja: {
+    mission: 'あなたのサイバーセキュリティ — 私たちの使命',
     tagline: 'クリックや支払いの前に、不審なリンク・SMS・求人・取引をAIで即チェック',
+    howBtn: '使い方',
+    plansBtn: '料金プラン',
+    howTitle: 'ATOL Scam & Link Guard の使い方',
+    howSteps: [
+      '1. カテゴリを選択します（リンク、SMS、求人、フリマ、請求書）。',
+      '2. 不審なURL、銀行通知、宅配SMS、出品者のメッセージを貼り付けます。',
+      '3. 「今すぐチェック」をタップ — リンク解析とAIが危険サインを分かりやすく説明します。'
+    ],
+    plansTitle: 'ATOL Scam & Link Guard · 料金プラン',
+    freeDesc: 'Free ($0/月)：1日20回まで、リンク詳細解析 + AI判定。',
+    persDesc: 'Personal ($2.99/月)：月500回まで、優先速度、最大2台まで利用可能。',
+    famDesc: 'Family ($5.99/月)：月2,000回まで、家族最大5台まで利用可能。',
+    payBtn: '支払う',
+    shieldNote: 'すでに ATOL SHIELD キーをお持ちですか？キーメニューに入力すると追加料金なしで全機能を利用できます。',
     placeholder: '不審なURL、SMS、銀行通知、求人情報、出品者のメッセージなどを貼り付け...',
     paste: '貼り付け',
     clear: 'クリア',
@@ -261,16 +398,30 @@ export const COPY: Record<LangCode, CopyPack> = {
     advice: '推奨される対応',
     linkXray: 'リンク詳細解析',
     history: '最近のチェック',
-    proKey: 'ATOL Pro キー',
-    proHint: '無料枠：1日20回まで。ATOL SHIELDキー入力で上限を拡張できます。',
+    proKey: 'アクセスキー',
+    proHint: '無料枠：1日20回まで。ATOL Scam Guard または ATOL SHIELD キーを入力してください。',
     save: '保存',
-    getPro: 'キーを取得',
     cats: { links: 'リンク / URL', messages: 'SMS / チャット', jobs: '求人', marketplace: 'フリマ / 売買', business: '請求書 / 法人' },
     sampleScam: '【緊急】お荷物#88412は保管中です。本日中に http://yamato-delivery-check.top より手数料300円をお支払いください。',
     sampleSafe: 'ご注文番号#4920の商品を発送いたしました。配送状況は公式アプリ内の注文履歴からいつでもご確認いただけます。'
   },
   zh: {
+    mission: '您的网络安全 — 我们的使命',
     tagline: '点击或付款前，一键检测可疑链接、短信、招聘与二手交易骗局',
+    howBtn: '使用说明',
+    plansBtn: '套餐价格',
+    howTitle: 'ATOL Scam & Link Guard 使用方法',
+    howSteps: [
+      '1. 选择检测类别（链接、短信、招聘、二手交易或账单）。',
+      '2. 粘贴可疑网址、银行短信、快递通知或卖家发来的消息。',
+      '3. 点击“立即检测”——深度解析重定向与仿冒域名，AI为您通俗解读风险。'
+    ],
+    plansTitle: 'ATOL Scam & Link Guard · 套餐价格',
+    freeDesc: 'Free ($0/月)：每天20次，链接深度透视 + AI风险判定。',
+    persDesc: 'Personal ($2.99/月)：每月500次，高速响应，最多支持2台设备。',
+    famDesc: 'Family ($5.99/月)：每月2,000次，最多支持5台家庭设备。',
+    payBtn: '支付',
+    shieldNote: '已有 ATOL SHIELD 密钥？在密钥菜单中输入即可免费解锁全部功能。',
     placeholder: '粘贴可疑链接、银行短信、招聘信息或卖家发来的消息...',
     paste: '粘贴',
     clear: '清空',
@@ -286,16 +437,30 @@ export const COPY: Record<LangCode, CopyPack> = {
     advice: '建议采取的行动',
     linkXray: '链接深度透视',
     history: '最近检测记录',
-    proKey: 'ATOL Pro 密钥',
-    proHint: '免费版每天20次。输入 ATOL SHIELD 密钥可解锁更高额度。',
+    proKey: '访问密钥',
+    proHint: '免费版每天20次。请输入 ATOL Scam Guard 或 ATOL SHIELD 密钥。',
     save: '保存',
-    getPro: '获取密钥',
     cats: { links: '链接 / 网址', messages: '短信 / 聊天', jobs: '招聘求职', marketplace: '二手交易', business: '账单 / 商务' },
     sampleScam: '【紧急通知】您的包裹#88412因地址异常被扣留，请立即点击 http://sf-express-verify.top 支付2.99元清关费。',
     sampleSafe: '您好，您的订单#4920已发货！您随时可以打开官方购物App在“我的订单”中查看最新物流进度。'
   },
   ko: {
+    mission: '당신의 사이버 보안 — 우리의 사명',
     tagline: '클릭하거나 결제하기 전에 의심스러운 링크, 문자, 채용, 중고거래를 확인하세요',
+    howBtn: '사용 방법',
+    plansBtn: '요금제',
+    howTitle: 'ATOL Scam & Link Guard 사용 방법',
+    howSteps: [
+      '1. 카테고리를 선택하세요 (링크, 문자, 채용, 중고거래, 청구서).',
+      '2. 의심스러운 URL, 은행·택배 문자, 판매자 메시지를 붙여넣으세요.',
+      '3. 지금 검사를 누르면 링크 정밀 분석과 AI가 위험 신호를 알기 쉽게 설명합니다.'
+    ],
+    plansTitle: 'ATOL Scam & Link Guard · 요금제',
+    freeDesc: 'Free ($0/월): 하루 20회, 링크 정밀 분석 + AI 판정.',
+    persDesc: 'Personal ($2.99/월): 월 500회, 우선 처리 속도, 최대 2대 기기.',
+    famDesc: 'Family ($5.99/월): 월 2,000회, 최대 5대 가족 기기 지원.',
+    payBtn: '결제하기',
+    shieldNote: '이미 ATOL SHIELD 키가 있으신가요? 키 메뉴에 입력하면 추가 비용 없이 전체 기능을 이용할 수 있습니다.',
     placeholder: '의심스러운 링크, 택배/은행 문자, 채용 제안, 판매자 메시지를 붙여넣으세요...',
     paste: '붙여넣기',
     clear: '지우기',
@@ -311,16 +476,30 @@ export const COPY: Record<LangCode, CopyPack> = {
     advice: '대처 방법',
     linkXray: '링크 정밀 분석',
     history: '최근 검사 기록',
-    proKey: 'ATOL Pro 키',
-    proHint: '무료: 하루 20회. ATOL SHIELD 키를 입력하면 한도가 늘어납니다.',
+    proKey: '액세스 키',
+    proHint: '무료: 하루 20회. ATOL Scam Guard 또는 ATOL SHIELD 키를 입력하세요.',
     save: '저장',
-    getPro: '키 발급받기',
     cats: { links: '링크 / URL', messages: '문자 / 채팅', jobs: '채용 제안', marketplace: '중고거래', business: '청구서 / 비즈니스' },
     sampleScam: '[긴급] 고객님 택배(#88412)가 주소 오류로 보류되었습니다. 지금 http://cj-delivery-confirm.top 에서 수수료를 결제하세요.',
     sampleSafe: '안녕하세요, 주문하신 상품(#4920)이 발송되었습니다. 공식 앱의 주문 내역에서 언제든 배송 현황을 확인하실 수 있습니다.'
   },
   th: {
+    mission: 'ความปลอดภัยไซเบอร์ของคุณ — ภารกิจของเรา',
     tagline: 'ตรวจสอบลิงก์ SMS งาน และซื้อขายออนไลน์ก่อนคลิกหรือโอนเงิน',
+    howBtn: 'วิธีใช้งาน',
+    plansBtn: 'แพ็กเกจ',
+    howTitle: 'วิธีใช้งาน ATOL Scam & Link Guard',
+    howSteps: [
+      '1. เลือกหมวดหมู่ (ลิงก์, SMS, สมัครงาน, ซื้อขายออนไลน์ หรือใบแจ้งหนี้)',
+      '2. วางลิงก์ที่น่าสงสัย SMS ธนาคาร ขนส่ง หรือข้อความจากผู้ขาย',
+      '3. กด ตรวจสอบทันที — ระบบจะวิเคราะห์ลิงก์ซ่อนเร้นและให้ AI อธิบายความเสี่ยง'
+    ],
+    plansTitle: 'ATOL Scam & Link Guard · แพ็กเกจ',
+    freeDesc: 'Free ($0/เดือน): 20 ครั้ง/วัน เอกซเรย์ลิงก์ + ผลวิเคราะห์ AI',
+    persDesc: 'Personal ($2.99/เดือน): 500 ครั้ง/เดือน ความเร็วพิเศษ สูงสุด 2 อุปกรณ์',
+    famDesc: 'Family ($5.99/เดือน): 2,000 ครั้ง/เดือน สูงสุด 5 อุปกรณ์ในครอบครัว',
+    payBtn: 'ชำระเงิน',
+    shieldNote: 'มีคีย์ ATOL SHIELD อยู่แล้ว? ใส่คีย์ในเมนูคีย์เพื่อใช้งานเต็มรูปแบบโดยไม่มีค่าใช้จ่ายเพิ่ม',
     placeholder: 'วางลิงก์ที่น่าสงสัย SMS ธนาคาร ข้อเสนองาน หรือข้อความจากผู้ขาย...',
     paste: 'วางข้อความ',
     clear: 'ล้าง',
@@ -336,10 +515,9 @@ export const COPY: Record<LangCode, CopyPack> = {
     advice: 'สิ่งที่คุณควรทำ',
     linkXray: 'เอกซเรย์ลิงก์',
     history: 'ประวัติการตรวจล่าสุด',
-    proKey: 'คีย์ ATOL Pro',
-    proHint: 'ฟรี: 20 ครั้ง/วัน ใส่คีย์ ATOL SHIELD เพื่อเพิ่มโควตาการใช้งาน',
+    proKey: 'คีย์เข้าใช้งาน',
+    proHint: 'ฟรี: 20 ครั้ง/วัน ใส่คีย์ ATOL Scam Guard หรือ ATOL SHIELD ของคุณ',
     save: 'บันทึก',
-    getPro: 'รับคีย์ Pro',
     cats: { links: 'ลิงก์ / URL', messages: 'SMS / แชท', jobs: 'สมัครงาน', marketplace: 'ซื้อขายออนไลน์', business: 'ใบแจ้งหนี้ / ธุรกิจ' },
     sampleScam: 'ด่วน! พัสดุ #88412 ของคุณถูกระงับ กรุณาชำระค่าธรรมเนียม 95 บาทที่ http://kerry-express-verify.top ภายในวันนี้',
     sampleSafe: 'สวัสดี คำสั่งซื้อ #4920 ของคุณจัดส่งแล้ว สามารถติดตามสถานะได้ตลอดเวลาผ่านแอปทางการในเมนูคำสั่งซื้อของฉัน'
@@ -355,4 +533,4 @@ export function detectLang(): LangCode {
   } catch {
     return 'en';
   }
-    }
+}
