@@ -27,7 +27,7 @@ export interface HistoryItem {
   result: ScamResult;
 }
 
-const API_BASE = (import.meta.env.VITE_API_URL || 'https://onrender.com').replace(/\/$/, '');
+const API_BASE = (import.meta.env.VITE_API_URL || 'https://ai-firewall-shield.onrender.com').replace(/\/$/, '');
 const KEY_STORAGE = 'atol_scam_api_key';
 const HISTORY_STORAGE = 'atol_scam_history';
 
