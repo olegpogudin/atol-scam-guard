@@ -1,15 +1,26 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
-  ShieldCheck, ShieldAlert, ShieldX, Link2, Sparkles, ClipboardPaste,
-  Trash2, KeyRound, History, ExternalLink, AlertTriangle, CheckCircle2
+  ShieldAlert, ShieldX, Link2, Sparkles, ClipboardPaste, Trash2,
+  KeyRound, History, ExternalLink, AlertTriangle, CheckCircle2, HelpCircle, CreditCard
 } from 'lucide-react';
 import {
-  ScamCategory, ScamResult, HistoryItem,
-  checkScam, getSavedKey, setSavedKey, loadHistory, saveToHistory
+  ScamCategory, ScamResult, HistoryItem, WhoAmI,
+  checkScam, getSavedKey, setSavedKey, loadHistory, saveToHistory,
+  fetchWhoAmI, adminIssueSgKey
 } from './api';
 import { COPY, LANGUAGES, LangCode, detectLang } from './i18n';
 
 const CAT_ORDER: ScamCategory[] = ['links', 'messages', 'jobs', 'marketplace', 'business'];
+
+function AtolShieldLogo() {
+  return (
+    <svg width="40" height="40" viewBox="0 0 512 512" style={{ flexShrink: 0 }}>
+      <rect width="512" height="512" rx="112" fill="#060b19" stroke="#1e293b" strokeWidth="16" />
+      <path d="M256 72L104 136v116c0 101 64.8 195.2 152 224 87.2-28.8 152-123 152-224V136L256 72z" fill="none" stroke="#2dd4bf" strokeWidth="32" strokeLinejoin="round" strokeLinecap="round" />
+      <path d="M256 176v160M176 256h160" fill="none" stroke="#2dd4bf" strokeWidth="32" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export default function App() {
   const [lang, setLang] = useState<LangCode>(detectLang);
@@ -21,9 +32,19 @@ export default function App() {
   const [history, setHistory] = useState<HistoryItem[]>(loadHistory);
   const [apiKey, setApiKey] = useState(getSavedKey);
   const [keyInput, setKeyInput] = useState(getSavedKey);
-  const [keyOpen, setKeyOpen] = useState(false);
+  const [who, setWho] = useState<WhoAmI | null>(null);
+  const [panel, setPanel] = useState<'none' | 'key' | 'guide' | 'plans'>('none');
+  const [sgPlan, setSgPlan] = useState<'sg_personal' | 'sg_family'>('sg_personal');
+  const [sgLabel, setSgLabel] = useState('');
+  const [issuedKey, setIssuedKey] = useState('');
+  const [adminBusy, setAdminBusy] = useState(false);
 
   const t = COPY[lang];
+
+  useEffect(() => {
+    if (!apiKey) { setWho(null); return; }
+    fetchWhoAmI(apiKey).then(setWho).catch(() => setWho(null));
+  }, [apiKey]);
 
   const changeLang = (next: LangCode) => {
     setLang(next);
@@ -35,7 +56,7 @@ export default function App() {
       const clip = await navigator.clipboard.readText();
       if (clip) { setText(clip); setError(''); }
     } catch {
-      setError('Clipboard blocked by browser — paste manually into the box.');
+      setError('Clipboard blocked — paste manually into the box.');
     }
   };
 
@@ -55,13 +76,41 @@ export default function App() {
     }
   };
 
-  const handleSaveKey = () => {
-    setSavedKey(keyInput);
-    setApiKey(keyInput.trim());
-    setKeyOpen(false);
+  const handleSaveKey = async () => {
+    const clean = keyInput.trim();
+    setSavedKey(clean);
+    setApiKey(clean);
+    if (!clean) { setWho(null); setPanel('none'); return; }
+    try {
+      const info = await fetchWhoAmI(clean);
+      setWho(info);
+      setError('');
+      if (!info.admin) setPanel('none');
+    } catch (e: unknown) {
+      setWho(null);
+      setError(e instanceof Error ? e.message : 'Invalid key');
+    }
   };
 
-  const riskColor = !result ? '#38bdf8'
+  const handleIssueKey = async () => {
+    if (adminBusy) return;
+    setAdminBusy(true);
+    setError('');
+    try {
+      const k = await adminIssueSgKey(sgPlan, sgLabel);
+      setIssuedKey(k);
+      setSgLabel('');
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Failed to issue key');
+    } finally {
+      setAdminBusy(false);
+    }
+  };
+
+  const badgeLabel = who?.role || (apiKey ? 'PRO' : 'FREE');
+  const isAdmin = Boolean(who?.admin);
+
+  const riskColor = !result ? '#2dd4bf'
     : result.risk_level === 'DANGER' ? '#ef4444'
     : result.risk_level === 'SUSPICIOUS' ? '#f59e0b'
     : '#10b981';
@@ -73,42 +122,40 @@ export default function App() {
 
   return (
     <div style={{ minHeight: '100vh', background: '#070b14', color: '#f8fafc', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
-      <div style={{ maxWidth: 560, margin: '0 auto', padding: '16px 14px 48px' }}>
-        <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 14 }}>
+      <div style={{ maxWidth: 560, margin: '0 auto', padding: '14px 12px 48px' }}>
+        <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 40, height: 40, borderRadius: 12, background: 'linear-gradient(135deg,#0ea5e9,#10b981)', display: 'grid', placeItems: 'center' }}>
-              <ShieldCheck size={24} color="#041019" strokeWidth={2.5} />
-            </div>
+            <AtolShieldLogo />
             <div>
-              <div style={{ fontWeight: 800, fontSize: 17, letterSpacing: '-0.01em' }}>ATOL Scam &amp; Link Guard</div>
+              <div style={{ fontWeight: 800, fontSize: 16.5, letterSpacing: '-0.01em' }}>ATOL Scam &amp; Link Guard</div>
               <div style={{ fontSize: 11, color: '#94a3b8' }}>by ATOL SHIELD AI</div>
             </div>
           </div>
 
           <button
-            onClick={() => setKeyOpen(!keyOpen)}
+            onClick={() => setPanel(panel === 'key' ? 'none' : 'key')}
             style={{
-              display: 'flex', alignItems: 'center', gap: 6, padding: '7px 11px', borderRadius: 10,
-              border: `1px solid ${apiKey ? '#10b98155' : '#334155'}`,
-              background: apiKey ? '#10b98118' : '#0f172a', color: apiKey ? '#34d399' : '#cbd5e1',
-              fontSize: 12, fontWeight: 700, cursor: 'pointer'
+              display: 'flex', alignItems: 'center', gap: 5, padding: '7px 11px', borderRadius: 10,
+              border: `1px solid ${isAdmin ? '#f59e0b88' : apiKey ? '#2dd4bf66' : '#334155'}`,
+              background: isAdmin ? '#f59e0b22' : apiKey ? '#2dd4bf1a' : '#0f172a',
+              color: isAdmin ? '#fbbf24' : apiKey ? '#2dd4bf' : '#cbd5e1',
+              fontSize: 12, fontWeight: 800, cursor: 'pointer'
             }}
           >
             <KeyRound size={14} />
-            {apiKey ? 'PRO' : 'FREE'}
+            {badgeLabel}
           </button>
         </header>
-
-        <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 8, marginBottom: 10 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 5, marginBottom: 10 }}>
           {LANGUAGES.map((item) => (
             <button
               key={item.code}
               onClick={() => changeLang(item.code)}
               style={{
-                padding: '5px 10px', borderRadius: 8, fontSize: 12, fontWeight: 700, cursor: 'pointer', flexShrink: 0,
-                border: lang === item.code ? '1px solid #38bdf8' : '1px solid #1e293b',
-                background: lang === item.code ? '#0ea5e926' : '#0f172a',
-                color: lang === item.code ? '#38bdf8' : '#94a3b8'
+                padding: '6px 0', borderRadius: 8, fontSize: 11.5, fontWeight: 700, cursor: 'pointer', textAlign: 'center',
+                border: lang === item.code ? '1px solid #2dd4bf' : '1px solid #1e293b',
+                background: lang === item.code ? '#2dd4bf22' : '#0f172a',
+                color: lang === item.code ? '#2dd4bf' : '#94a3b8'
               }}
             >
               {item.label}
@@ -116,38 +163,101 @@ export default function App() {
           ))}
         </div>
 
-        <p style={{ fontSize: 13.5, color: '#cbd5e1', lineHeight: 1.45, margin: '0 0 14px' }}>{t.tagline}</p>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 10 }}>
+          <button
+            onClick={() => setPanel(panel === 'guide' ? 'none' : 'guide')}
+            style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '8px 10px', borderRadius: 10,
+              border: panel === 'guide' ? '1px solid #38bdf8' : '1px solid #1e293b',
+              background: panel === 'guide' ? '#38bdf81f' : '#0f172a', color: panel === 'guide' ? '#38bdf8' : '#cbd5e1',
+              fontSize: 12.5, fontWeight: 700, cursor: 'pointer'
+            }}
+          >
+            <HelpCircle size={14} /> How it works
+          </button>
+          <button
+            onClick={() => setPanel(panel === 'plans' ? 'none' : 'plans')}
+            style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '8px 10px', borderRadius: 10,
+              border: panel === 'plans' ? '1px solid #2dd4bf' : '1px solid #1e293b',
+              background: panel === 'plans' ? '#2dd4bf1f' : '#0f172a', color: panel === 'plans' ? '#2dd4bf' : '#cbd5e1',
+              fontSize: 12.5, fontWeight: 700, cursor: 'pointer'
+            }}
+          >
+            <CreditCard size={14} /> Plans
+          </button>
+        </div>
 
-        {keyOpen && (
-          <div style={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: 14, padding: 12, marginBottom: 14 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 4 }}>{t.proKey}</div>
+        <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.45, margin: '0 0 12px', textAlign: 'center' }}>{t.tagline}</p>
+
+        {panel === 'guide' && (
+          <div style={{ background: '#0f172a', border: '1px solid #38bdf855', borderRadius: 14, padding: 12, marginBottom: 12, fontSize: 12.5, lineHeight: 1.5, color: '#e2e8f0' }}>
+            <div style={{ fontWeight: 800, color: '#38bdf8', marginBottom: 6 }}>How ATOL Scam &amp; Link Guard Works</div>
+            <div>1. Pick a category (Link, SMS, Job, Marketplace, or Invoice).</div>
+            <div>2. Paste any suspicious URL, bank alert, delivery message, or seller chat.</div>
+            <div>3. Tap <b>{t.scanBtn}</b> — Link X-Ray unpacks redirects &amp; lookalike domains while AI explains red flags in plain language.</div>
+          </div>
+        )}
+
+        {panel === 'plans' && (
+          <div style={{ background: '#0f172a', border: '1px solid #2dd4bf55', borderRadius: 14, padding: 12, marginBottom: 12, fontSize: 12.5, lineHeight: 1.5 }}>
+            <div style={{ fontWeight: 800, color: '#2dd4bf', marginBottom: 6 }}>ATOL Scam &amp; Link Guard · Plans</div>
+            <div style={{ color: '#e2e8f0', marginBottom: 4 }}>• <b>Free ($0/mo):</b> 20 checks/day, Link X-Ray + AI verdict.</div>
+            <div style={{ color: '#e2e8f0', marginBottom: 4 }}>• <b>Personal ($2.99/mo):</b> 500 checks/mo, priority speed, 2 devices.</div>
+            <div style={{ color: '#e2e8f0', marginBottom: 6 }}>• <b>Family ($5.99/mo):</b> 2,000 checks/mo, up to 5 family devices.</div>
+            <div style={{ fontSize: 11.5, color: '#94a3b8', borderTop: '1px solid #1e293b', paddingTop: 6 }}>
+              Already have an <b>ATOL SHIELD</b> key? Enter it in the top-right key menu for full access at no extra cost.
+            </div>
+          </div>
+        )}
+
+        {panel === 'key' && (
+          <div style={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: 14, padding: 12, marginBottom: 12 }}>
+            <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 4 }}>{t.proKey} ({badgeLabel})</div>
             <div style={{ fontSize: 12, color: '#94a3b8', marginBottom: 8 }}>{t.proHint}</div>
             <div style={{ display: 'flex', gap: 8 }}>
               <input
                 value={keyInput}
                 onChange={(e) => setKeyInput(e.target.value)}
-                placeholder="atol_..."
+                placeholder="Enter key..."
                 style={{ flex: 1, padding: '8px 10px', borderRadius: 9, border: '1px solid #334155', background: '#070b14', color: '#f8fafc', fontSize: 13 }}
               />
-              <button onClick={handleSaveKey} style={{ padding: '8px 14px', borderRadius: 9, border: 'none', background: '#10b981', color: '#041019', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>
+              <button onClick={handleSaveKey} style={{ padding: '8px 14px', borderRadius: 9, border: 'none', background: '#2dd4bf', color: '#041019', fontWeight: 800, fontSize: 13, cursor: 'pointer' }}>
                 {t.save}
               </button>
             </div>
+            {isAdmin && (
+              <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid #1e293b' }}>
+                <div style={{ fontSize: 12, fontWeight: 800, color: '#fbbf24', marginBottom: 6 }}>Admin · Issue Scam Guard Key</div>
+                <div style={{ display: 'flex', gap: 6, marginBottom: 6 }}>
+                  <select value={sgPlan} onChange={(e) => setSgPlan(e.target.value as 'sg_personal' | 'sg_family')} style={{ padding: '7px 8px', borderRadius: 8, border: '1px solid #334155', background: '#070b14', color: '#f8fafc', fontSize: 12 }}>
+                    <option value="sg_personal">Personal ($2.99)</option>
+                    <option value="sg_family">Family ($5.99)</option>
+                  </select>
+                  <input value={sgLabel} onChange={(e) => setSgLabel(e.target.value)} placeholder="client email / note" style={{ flex: 1, padding: '7px 8px', borderRadius: 8, border: '1px solid #334155', background: '#070b14', color: '#f8fafc', fontSize: 12 }} />
+                  <button onClick={handleIssueKey} disabled={adminBusy} style={{ padding: '7px 11px', borderRadius: 8, border: 'none', background: '#f59e0b', color: '#041019', fontWeight: 800, fontSize: 12, cursor: 'pointer' }}>
+                    {adminBusy ? '...' : 'Issue'}
+                  </button>
+                </div>
+                {issuedKey && <div style={{ fontSize: 11.5, color: '#34d399', wordBreak: 'break-all', background: '#070b14', padding: 7, borderRadius: 8 }}>{issuedKey}</div>}
+              </div>
+            )}
             <a href="https://atolshield.online" target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 8, fontSize: 12, color: '#38bdf8', textDecoration: 'none' }}>
-              {t.getPro} <ExternalLink size={12} />
+              ATOL SHIELD Portal <ExternalLink size={12} />
             </a>
           </div>
         )}
-        <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 8, marginBottom: 10 }}>
-          {CAT_ORDER.map((c) => (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 6, marginBottom: 12 }}>
+          {CAT_ORDER.map((c, idx) => (
             <button
               key={c}
               onClick={() => setCat(c)}
               style={{
-                padding: '7px 11px', borderRadius: 10, fontSize: 12.5, fontWeight: 700, cursor: 'pointer', flexShrink: 0,
-                border: cat === c ? '1px solid #10b981' : '1px solid #1e293b',
-                background: cat === c ? '#10b98122' : '#0f172a',
-                color: cat === c ? '#34d399' : '#94a3b8'
+                gridColumn: idx < 3 ? 'span 2' : 'span 3',
+                padding: '8px 4px', borderRadius: 10, fontSize: 12, fontWeight: 700, cursor: 'pointer', textAlign: 'center',
+                border: cat === c ? '1px solid #2dd4bf' : '1px solid #1e293b',
+                background: cat === c ? '#2dd4bf22' : '#0f172a',
+                color: cat === c ? '#2dd4bf' : '#94a3b8'
               }}
             >
               {t.cats[c]}
@@ -208,7 +318,7 @@ export default function App() {
             disabled={loading || !text.trim()}
             style={{
               width: '100%', marginTop: 10, padding: '12px 16px', borderRadius: 12, border: 'none',
-              background: loading || !text.trim() ? '#1e293b' : 'linear-gradient(135deg,#0ea5e9,#10b981)',
+              background: loading || !text.trim() ? '#1e293b' : 'linear-gradient(135deg,#0ea5e9,#2dd4bf)',
               color: loading || !text.trim() ? '#64748b' : '#041019', fontSize: 15, fontWeight: 800,
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, cursor: loading || !text.trim() ? 'not-allowed' : 'pointer'
             }}
