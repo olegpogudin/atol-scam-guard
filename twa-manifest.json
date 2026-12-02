@@ -1,0 +1,40 @@
+{
+  "packageId": "app.atol.scamguard",
+  "host": "atol-scam-guard.vercel.app",
+  "name": "ATOL Scam & Link Guard",
+  "launcherName": "Scam Guard",
+  "display": "standalone",
+  "themeColor": "#060b19",
+  "navigationColor": "#060b19",
+  "navigationColorDark": "#060b19",
+  "navigationDividerColor": "#060b19",
+  "navigationDividerColorDark": "#060b19",
+  "backgroundColor": "#060b19",
+  "enableNotifications": true,
+  "startUrl": "/?twa=1",
+  "iconUrl": "https://atol-scam-guard.vercel.app/icon-512.png",
+  "maskableIconUrl": "https://atol-scam-guard.vercel.app/icon-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "atol"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://atol-scam-guard.vercel.app/manifest.webmanifest",
+
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://atol-scam-guard.vercel.app/",
+
+  "minSdkVersion": 21,
+  "orientation": "portrait"
+}
