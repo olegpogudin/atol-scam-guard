@@ -13,7 +13,9 @@ import { COPY, LANGUAGES, LangCode, detectLang } from './i18n';
 
 const CAT_ORDER: ScamCategory[] = ['links', 'messages', 'jobs', 'marketplace', 'business'];
 const PAY_PERSONAL_URL = 'https://' + 'app.agentaos.ai/pay/aDgb-xafLLZwz9uIrMjAMA';
-const PAY_FAMILY_URL = 'https://' + 'app.agentaos.ai/pay/J0LQrIOQkRUN2u-XtAesnQ';
+const PAY_FAMILY_URL = 'https://' + 'app.agentaos.ai/pay/J0LQrI0QkRUN2u-XtAesnQ';
+
+
 
 export default function App() {
   const [lang, setLang] = useState<LangCode>(detectLang);
