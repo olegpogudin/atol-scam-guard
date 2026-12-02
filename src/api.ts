@@ -118,13 +118,20 @@ export async function checkScam(text: string, category: ScamCategory): Promise<S
   if (!normRisk || !Number.isFinite(score)) {
     throw new Error('Invalid security verdict from server. Please retry.');
   }
+  const safeScore = Math.max(0, Math.min(100, Math.round(score)));
+  const finalRisk: ScamResult['risk_level'] =
+    normRisk === 'SAFE' && safeScore >= 70 ? 'DANGEROUS'
+    : normRisk === 'SAFE' && safeScore >= 35 ? 'SUSPICIOUS'
+    : normRisk;
   return {
     ...data,
-    risk_level: normRisk,
-    scam_score: Math.max(0, Math.min(100, Math.round(score))),
+    risk_level: finalRisk,
+    scam_score: safeScore,
     red_flags: Array.isArray(data?.red_flags) ? data.red_flags : [],
+    links: Array.isArray(data?.links) ? data.links : [],
     advice: typeof data?.advice === 'string' ? data.advice : '',
   };
+  
 }
 
 
@@ -138,7 +145,7 @@ export async function fetchWhoAmI(overrideKey?: string): Promise<WhoAmI> {
   const headers: Record<string, string> = {};
   const key = (overrideKey ?? getSavedKey()).trim();
   if (key) headers['X-API-Key'] = key;
-  const res = await fetchWithTimeout(`${API_BASE}/api/whoami`, { headers }, 25000);
+  const res = await fetchWithTimeout(`${API_BASE}/api/whoami`, { headers }, 65000);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(parseApiError(res.status, data));
   return data as WhoAmI;
@@ -157,7 +164,7 @@ export async function adminIssueSgKey(plan: 'sg_personal' | 'sg_family', label: 
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-API-Key': key },
     body: JSON.stringify({ name }),
-  }, 25000);
+  }, 65000);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(parseApiError(res.status, data));
   return data.api_key || data.key || JSON.stringify(data);
@@ -176,7 +183,7 @@ export interface AdminOverview {
 export async function adminGetOverview(): Promise<AdminOverview> {
   const res = await fetchWithTimeout(`${API_BASE}/api/admin/keys`, {
     headers: { 'X-API-Key': getSavedKey() },
-  }, 25000);
+  }, 65000);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(parseApiError(res.status, data));
   return {
@@ -192,7 +199,7 @@ export async function adminSetKeyRevoked(name: string, revoke: boolean): Promise
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-API-Key': getSavedKey() },
     body: JSON.stringify({ name }),
-  }, 25000);
+  }, 65000);
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
     throw new Error(parseApiError(res.status, data));
