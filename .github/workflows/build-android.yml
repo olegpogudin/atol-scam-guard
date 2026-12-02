@@ -1,0 +1,53 @@
+name: Build ATOL Scam Guard Android APK & AAB
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'twa-manifest.json'
+      - '.github/workflows/build-android.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Generate Keystore
+        run: |
+          keytool -genkeypair -v -keystore android.keystore -alias atol -keyalg RSA -keysize 2048 -validity 10000 -storepass atol2026 -keypass atol2026 -dname "CN=Oleh Pohudin, OU=ATOL, O=ATLAS OLEG, L=Kryvyi Rih, C=UA"
+          keytool -list -v -keystore android.keystore -alias atol -storepass atol2026 | grep "SHA256:"
+      - name: Configure and Build TWA
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: atol2026
+          BUBBLEWRAP_KEY_PASSWORD: atol2026
+        run: |
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          ln -sfn "$SDK/cmdline-tools/latest" "$SDK/tools"
+          yes | "$SDK/tools/bin/sdkmanager" --licenses > /dev/null || true
+          mkdir -p ~/.bubblewrap
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$SDK" > ~/.bubblewrap/config.json
+          H="atol-scam-guard.vercel.app"
+          sed -i 's/"minSdkVersion": 21/"minSdkVersion": 24/g' twa-manifest.json
+          sed -i "s|\"host\":.*|\"host\": \"$H\",|g" twa-manifest.json
+          sed -i "s|\"iconUrl\":.*|\"iconUrl\": \"https://$H/icon-512.png\",|g" twa-manifest.json
+          sed -i "s|\"maskableIconUrl\":.*|\"maskableIconUrl\": \"https://$H/icon-512.png\",|g" twa-manifest.json
+          sed -i "s|\"webManifestUrl\":.*|\"webManifestUrl\": \"https://$H/manifest.webmanifest\",|g" twa-manifest.json
+          sed -i "s|\"fullScopeUrl\":.*|\"fullScopeUrl\": \"https://$H/\",|g" twa-manifest.json
+          npm install -g @bubblewrap/cli
+          bubblewrap update --skipVersionUpgrade
+          bubblewrap build --skipPwaValidation --nonInteractive
+      - name: Upload APK and AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: ATOL-Scam-Guard-Android-Release
+          path: |
+            app-release-signed.apk
+            app-release-bundle.aab
+            android.keystore
