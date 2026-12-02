@@ -38,7 +38,8 @@ export default function App() {
   const [copied, setCopied] = useState(false);
 
   const t = COPY[lang];
-
+  const isTwa = typeof window !== 'undefined' && (document.referrer.startsWith('android-app://') || new URLSearchParams(window.location.search).get('twa') === '1');
+  
   useEffect(() => {
     recordVisit();
   }, []);
@@ -230,7 +231,7 @@ export default function App() {
           ))}
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 10 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: isTwa ? '1fr' : '1fr 1fr', gap: 8, marginBottom: 10 }}>
           <button
             onClick={() => setPanel(panel === 'guide' ? 'none' : 'guide')}
             style={{
@@ -242,18 +243,21 @@ export default function App() {
           >
             <HelpCircle size={14} /> {t.howBtn}
           </button>
-          <button
-            onClick={() => setPanel(panel === 'plans' ? 'none' : 'plans')}
-            style={{
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '9px 10px', borderRadius: 10,
-              border: '1px solid #f59e0b88',
-              background: panel === 'plans' ? '#f59e0b33' : '#f59e0b1a', color: '#fbbf24',
-              fontSize: 12.5, fontWeight: 800, cursor: 'pointer'
-            }}
-          >
-            <CreditCard size={14} /> ✦ {t.plansBtn}
-          </button>
+          {!isTwa && (
+            <button
+              onClick={() => setPanel(panel === 'plans' ? 'none' : 'plans')}
+              style={{
+                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '9px 10px', borderRadius: 10,
+                border: '1px solid #f59e0b88',
+                background: panel === 'plans' ? '#f59e0b33' : '#f59e0b1a', color: '#fbbf24',
+                fontSize: 12.5, fontWeight: 800, cursor: 'pointer'
+              }}
+            >
+              <CreditCard size={14} /> ✦ {t.plansBtn}
+            </button>
+          )}
         </div>
+        
 
         <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.45, margin: '0 0 12px', textAlign: 'center' }}>{t.tagline}</p>
 
@@ -264,7 +268,8 @@ export default function App() {
           </div>
         )}
 
-        {panel === 'plans' && (
+        {!isTwa && panel === 'plans' && (
+
           <div style={{ background: '#0f172a', border: '1px solid #f59e0b66', borderRadius: 14, padding: 12, marginBottom: 12, fontSize: 12.5, lineHeight: 1.5 }}>
             <div style={{ fontWeight: 800, color: '#fbbf24', marginBottom: 8 }}>{t.plansTitle}</div>
             <div style={{ color: '#cbd5e1', marginBottom: 8, padding: '7px 9px', borderRadius: 9, background: '#070b14' }}>
@@ -543,23 +548,26 @@ export default function App() {
         )}
 
         <footer style={{ marginTop: 22, paddingTop: 14, borderTop: '1px solid #1e293b', textAlign: 'center', fontSize: 11.5, color: '#94a3b8' }}>
-       <a
-         href={'https://' + 'agentaos.ai'}
-         target="_blank"
-         rel="noopener noreferrer"
-         style={{
-           display: 'inline-flex', alignItems: 'center', gap: 8, padding: '7px 14px',
-           border: '1px solid #1e293b', borderRadius: 10, background: '#0f172a',
-           color: '#cbd5e1', fontSize: 12, textDecoration: 'none', marginBottom: 12
-         }}
-       >
-         <span>Secure checkout by <b style={{ color: '#f8fafc' }}>AgentaOS</b></span>
-         <span style={{ display: 'inline-flex', alignItems: 'center' }}>
-           <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#eb001b', display: 'inline-block' }} />
-           <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#f79e1b', display: 'inline-block', marginLeft: -4 }} />
-         </span>
-         <span style={{ color: '#38bdf8', fontWeight: 900, fontStyle: 'italic', fontSize: 11 }}>VISA</span>
-       </a>
+       {!isTwa && (
+            <a
+              href={'https://' + 'agentaos.ai'}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: 8, padding: '7px 14px',
+                border: '1px solid #1e293b', borderRadius: 10, background: '#0f172a',
+                color: '#cbd5e1', fontSize: 12, textDecoration: 'none', marginBottom: 12
+              }}
+            >
+              <span>Secure checkout by <b style={{ color: '#f8fafc' }}>AgentaOS</b></span>
+              <span style={{ display: 'inline-flex', alignItems: 'center' }}>
+                <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#eb001b', display: 'inline-block' }} />
+                <span style={{ width: 11, height: 11, borderRadius: '50%', background: '#f79e1b', display: 'inline-block', marginLeft: -4 }} />
+              </span>
+              <span style={{ color: '#38bdf8', fontWeight: 900, fontStyle: 'italic', fontSize: 11 }}>VISA</span>
+            </a>
+          )}
+
           
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 8 }}>
@@ -591,11 +599,15 @@ export default function App() {
           <div style={{ width: '100%', maxWidth: 560, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
             <span style={{ fontSize: 11.5, color: '#94a3b8' }}>Free Tier (5/day) • <b style={{ color: '#cbd5e1' }}>ATOL Network</b></span>
             <button
-              onClick={() => { setPanel('plans'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              onClick={() => {
+                setPanel(isTwa ? 'key' : 'plans');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               style={{ padding: '5px 11px', borderRadius: 8, border: 'none', background: '#10b981', color: '#042f2e', fontWeight: 800, fontSize: 11.5, cursor: 'pointer' }}
             >
-              Upgrade ($2.99)
+              {isTwa ? 'Access Key' : 'Upgrade ($2.99)'}
             </button>
+            
           </div>
         </div>
       )}
