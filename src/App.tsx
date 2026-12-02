@@ -580,8 +580,11 @@ export default function App() {
 
           {legal !== 'none' && (
             <div style={{ textAlign: 'left', background: '#0f172a', border: '1px solid #334155', borderRadius: 12, padding: 11, marginBottom: 10, color: '#cbd5e1', lineHeight: 1.5 }}>
-              {legal === 'terms' && 'ATOL Scam & Link Guard Terms: Free tier includes 20 checks/day. Personal ($2.99/mo, 500 checks, up to 2 devices) and Family ($5.99/mo, 2,000 checks, up to 5 devices) are personal-use subscriptions. Automated scraping or key sharing outside tier limits is prohibited.'}
-              {legal === 'privacy' && 'Privacy Policy: Submitted text and URLs are transmitted over HTTPS to ATOL servers and AI analysis models solely to generate your real-time verdict. Check history is kept only in temporary session memory and clears on page reload.'}
+            {legal === 'terms' && (isTwa
+                ? 'ATOL Scam & Link Guard Terms: Free tier includes 5 checks/day. Personal (500 checks/mo, up to 2 devices) and Family (2,000 checks/mo, up to 5 devices) are personal-use subscriptions activated via Access Key. Automated scraping or key sharing outside tier limits is prohibited.'
+                : 'ATOL Scam & Link Guard Terms: Free tier includes 5 checks/day. Personal ($2.99/mo, 500 checks, up to 2 devices) and Family ($5.99/mo, 2,000 checks, up to 5 devices) are personal-use subscriptions. Automated scraping or key sharing outside tier limits is prohibited.')}
+              {legal === 'privacy' && 'Privacy Policy: Submitted text and URLs are transmitted over HTTPS to ATOL servers and AI analysis models solely to generate your real-time verdict. Check history is stored in your browser localStorage so you can review recent checks offline.'}
+              
               
               {legal === 'refund' && 'ATOL Scam & Link Guard Refund Policy: Digital access keys are delivered immediately upon payment. Full refunds are issued within 48 hours if the service is technically unavailable via support@atolshield.online.'}
             </div>
