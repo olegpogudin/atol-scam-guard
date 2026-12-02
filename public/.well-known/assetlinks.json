@@ -1,3 +1,4 @@
+
 [
   {
     "relation": [
@@ -7,6 +8,7 @@
       "namespace": "android_app",
       "package_name": "app.atol.scamguard",
       "sha256_cert_fingerprints": [
+        "A4:7A:D5:3F:A6:02:BE:31:0E:11:09:44:33:6C:D6:C0:8D:AE:A4:F8:28:74:77:7C:14:0C:2C:12:18:3E:D4:48",
         "1B:22:C0:13:5F:4D:68:7D:75:28:EC:1A:4E:D8:D4:29:C2:E8:8E:C8:1E:AB:2F:70:3D:58:4A:3A:FF:2F:4B:BD"
       ]
     }
