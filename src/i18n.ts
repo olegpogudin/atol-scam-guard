@@ -54,18 +54,18 @@ export interface CopyPack {
 }
 
 export const COPY: Record<LangCode, CopyPack> = {
-  en: {
+    en: {
     mission: 'YOUR CYBERSECURITY — our mission',
     tagline: 'Check links, SMS, jobs & marketplace deals before you click or pay',
     howBtn: 'How it works',
     plansBtn: 'Plans',
     howTitle: 'How ATOL Scam & Link Guard Works',
     howSteps: [
-      '1. Pick a category (Link, SMS, Job, Marketplace, or Invoice).',
+      '1. Category selection is optional — the AI automatically identifies the content type (link, SMS, job offer, listing, or invoice), or you can pick one to focus the check.',
       '2. Paste any suspicious URL, bank alert, delivery SMS, or seller message.',
       '3. Tap Check Now — Link X-Ray unpacks redirects & lookalike domains while AI explains red flags.'
     ],
-    plansTitle: 'ATOL Scam & Link Guard · Plans',
+    planTitle: 'ATOL Scam & Link Guard · Plans',
     freeDesc: 'Free ($0/mo): 5 checks/day, Link X-Ray + AI verdict.',
     persDesc: 'Personal ($2.99/mo): 500 checks/mo, priority speed, up to 2 devices.',
     famDesc: 'Family ($5.99/mo): 2,000 checks/mo, up to 5 family devices.',
@@ -100,11 +100,11 @@ export const COPY: Record<LangCode, CopyPack> = {
     plansBtn: 'Тарифи',
     howTitle: 'Як працює ATOL Scam & Link Guard',
     howSteps: [
-      '1. Оберіть категорію (Посилання, СМС, Вакансія, Покупки або Рахунок).',
+      '1. Вибір категорії необов’язковий — система автоматично розпізнає тип контенту (посилання, СМС, вакансію, оголошення чи рахунок), або виберіть її для точнішого фокусу.',
       '2. Вставте підозрілий лінк, СМС від банку, пошти чи повідомлення продавця.',
       '3. Натисніть Перевірити — рентген розкриє редиректи й підробні домени, а ШІ пояснить ризики.'
     ],
-    plansTitle: 'ATOL Scam & Link Guard · Тарифи',
+    planTitle: 'ATOL Scam & Link Guard · Тарифи',
     freeDesc: 'Free ($0/міс): 5 перевірок/день, рентген посилань + ШІ-вердикт.',
     persDesc: 'Personal ($2.99/міс): 500 перевірок/міс, пріоритетна швидкість, до 2 пристроїв.',
     famDesc: 'Family ($5.99/міс): 2 000 перевірок/міс, до 5 сімейних пристроїв.',
@@ -130,7 +130,7 @@ export const COPY: Record<LangCode, CopyPack> = {
     save: 'Зберегти',
     cats: { links: 'Посилання', messages: 'СМС / Чат', jobs: 'Вакансія', marketplace: 'Покупки / OLX', business: 'Рахунок / Бізнес' },
     sampleScam: 'УВАГА! Вашу посилку №88412 затримано. Сплатіть мито 45 грн за посиланням http://ukrposhta-pay-id.top інакше повернення.',
-    sampleSafe: 'Вітаємо! Ваше замовлення №4920 передано курʼєру. Відстежити статус можна в офіційному додатку Нової Пошти.'
+    sampleSafe: 'Вітаємо! Ваше замовлення №4920 передано кур’єру. Відстежити статус можна в офіційному додатку Нової Пошти.'
   },
   pl: {
     mission: 'TWOJE CYBERBEZPIECZEŃSTWO — nasza misja',
@@ -139,11 +139,11 @@ export const COPY: Record<LangCode, CopyPack> = {
     plansBtn: 'Plany',
     howTitle: 'Jak działa ATOL Scam & Link Guard',
     howSteps: [
-      '1. Wybierz kategorię (Link, SMS, Praca, Zakupy lub Faktura).',
+      '1. Wybór kategorii jest opcjonalny — system automatycznie rozpoznaje rodzaj treści (link, SMS, ofertę pracy, ogłoszenie lub fakturę), ale możesz wskazać ją ręcznie.',
       '2. Wklej podejrzany link, SMS z banku, dostawy lub wiadomość od sprzedawcy.',
       '3. Kliknij Sprawdź teraz — prześwietlimy przekierowania i fałszywe domeny z pomocą AI.'
     ],
-    plansTitle: 'ATOL Scam & Link Guard · Plany',
+    planTitle: 'ATOL Scam & Link Guard · Plany',
     freeDesc: 'Free ($0/mies.): 5 sprawdzeń/dzień, prześwietlenie linków + werdykt AI.',
     persDesc: 'Personal ($2.99/mies.): 500 sprawdzeń/mies., priorytet, do 2 urządzeń.',
     famDesc: 'Family ($5.99/mies.): 2 000 sprawdzeń/mies., do 5 urządzeń rodzinnych.',
@@ -167,22 +167,23 @@ export const COPY: Record<LangCode, CopyPack> = {
     proKey: 'Klucz dostępu',
     proHint: 'Darmowy: 5 sprawdzeń/dzień. Wpisz klucz ATOL Scam Guard lub ATOL SHIELD.',
     save: 'Zapisz',
-    cats: { links: 'Link / URL', messages: 'SMS / Czat', jobs: 'Oferta pracy', marketplace: 'Zakupy / OLX', business: 'Faktura / Firma' },
+    cats: { links: 'Link / URL', messages: 'SMS / Chat', jobs: 'Oferta pracy', marketplace: 'Zakupy / OLX', business: 'Faktura / Firma' },
     sampleScam: 'PILNE: Twoja paczka nr 88412 została wstrzymana. Dopłać 8,50 PLN tutaj: http://inpost-paczka-oplata.xyz aby uniknąć zwrotu.',
     sampleSafe: 'Cześć! Twoje zamówienie nr 4920 zostało wysłane. Szczegóły znajdziesz w oficjalnej aplikacji Allegro w zakładce Moje zakupy.'
   },
-  ru: {
+
+    ru: {
     mission: 'ВАША КИБЕРБЕЗОПАСНОСТЬ — наша миссия',
     tagline: 'Проверьте ссылку, СМС, вакансию или сделку перед кликом и оплатой',
     howBtn: 'Как это работает',
     plansBtn: 'Тарифы',
     howTitle: 'Как работает ATOL Scam & Link Guard',
     howSteps: [
-      '1. Выберите категорию (Ссылка, СМС, Вакансия, Покупки или Счёт).',
+      '1. Выбор категории необязателен — система автоматически распознаёт тип контента (ссылку, СМС, вакансию, объявление или счёт), либо выберите её для прицельного фокуса.',
       '2. Вставьте подозрительный линк, СМС от банка, доставки или сообщение продавца.',
       '3. Нажмите Проверить — рентген раскроет редиректы и поддельные домены, а ИИ объяснит риски.'
     ],
-    plansTitle: 'ATOL Scam & Link Guard · Тарифы',
+    planTitle: 'ATOL Scam & Link Guard · Тарифы',
     freeDesc: 'Free ($0/мес): 5 проверок/день, рентген ссылок + ИИ-вердикт.',
     persDesc: 'Personal ($2.99/мес): 500 проверок/мес, приоритетная скорость, до 2 устройств.',
     famDesc: 'Family ($5.99/мес): 2 000 проверок/мес, до 5 семейных устройств.',
@@ -211,17 +212,17 @@ export const COPY: Record<LangCode, CopyPack> = {
     sampleSafe: 'Здравствуйте! Ваш заказ №4920 передан в доставку. Отследить посылку можно в личном кабинете официального приложения.'
   },
   de: {
-    mission: 'IHRE CYBERSICHERHEIT — unsere Mission',
+    mission: 'IHRE CYBERSICHERHEIT – unsere Mission',
     tagline: 'Prüfen Sie Links, SMS, Jobangebote & Kleinanzeigen vor Klick oder Zahlung',
     howBtn: 'So funktioniert’s',
     plansBtn: 'Tarife',
     howTitle: 'So funktioniert ATOL Scam & Link Guard',
     howSteps: [
-      '1. Wählen Sie eine Kategorie (Link, SMS, Job, Marktplatz oder Rechnung).',
+      '1. Die Kategorieauswahl ist optional – das System erkennt den Inhaltstyp (Link, SMS, Jobangebot, Anzeige oder Rechnung) automatisch oder Sie wählen ihn gezielt aus.',
       '2. Fügen Sie einen verdächtigen Link, eine Bank-SMS oder Verkäufer-Nachricht ein.',
-      '3. Tippen Sie auf Jetzt prüfen — Link-Röntgen prüft Weiterleitungen und KI erklärt Warnsignale.'
+      '3. Tippen Sie auf Jetzt prüfen – Link-Röntgen prüft Weiterleitungen und KI erklärt Warnsignale.'
     ],
-    plansTitle: 'ATOL Scam & Link Guard · Tarife',
+    planTitle: 'ATOL Scam & Link Guard · Tarife',
     freeDesc: 'Free ($0/Mon.): 5 Prüfungen/Tag, Link-Röntgen + KI-Urteil.',
     persDesc: 'Personal ($2.99/Mon.): 500 Prüfungen/Mon., volle Geschwindigkeit, bis zu 2 Geräte.',
     famDesc: 'Family ($5.99/Mon.): 2.000 Prüfungen/Mon., bis zu 5 Familiengeräte.',
@@ -256,11 +257,11 @@ export const COPY: Record<LangCode, CopyPack> = {
     plansBtn: 'Tarifs',
     howTitle: 'Comment fonctionne ATOL Scam & Link Guard',
     howSteps: [
-      '1. Choisissez une catégorie (Lien, SMS, Emploi, Achat/Vente ou Facture).',
+      '1. Le choix de la catégorie est facultatif — le système identifie automatiquement le type de contenu (lien, SMS, offre d’emploi, annonce ou facture), ou vous pouvez le sélectionner.',
       '2. Collez un lien suspect, un SMS bancaire ou un message d’un vendeur.',
       '3. Appuyez sur Vérifier — l’analyse dévoile les redirections et l’IA explique les risques.'
     ],
-    plansTitle: 'ATOL Scam & Link Guard · Tarifs',
+    planTitle: 'ATOL Scam & Link Guard · Tarifs',
     freeDesc: 'Free (0 $/mois) : 5 analyses/jour, rayon X des liens + verdict IA.',
     persDesc: 'Personal (2,99 $/mois) : 500 analyses/mois, priorité, jusqu’à 2 appareils.',
     famDesc: 'Family (5,99 $/mois) : 2 000 analyses/mois, jusqu’à 5 appareils familiaux.',
@@ -288,18 +289,19 @@ export const COPY: Record<LangCode, CopyPack> = {
     sampleScam: 'URGENT : Votre colis #88412 est bloqué. Réglez 2,99 € sur http://colissimo-suivi-frais.top avant retour à l’expéditeur.',
     sampleSafe: 'Bonjour, votre commande #4920 a été expédiée. Suivez-la à tout moment depuis votre espace client officiel.'
   },
-  es: {
+
+    es: {
     mission: 'TU CIBERSEGURIDAD — nuestra misión',
     tagline: 'Verifica enlaces, SMS, empleos y ofertas antes de hacer clic o pagar',
     howBtn: 'Cómo funciona',
     plansBtn: 'Planes',
     howTitle: 'Cómo funciona ATOL Scam & Link Guard',
     howSteps: [
-      '1. Elige una categoría (Enlace, SMS, Empleo, Compra/Venta o Factura).',
+      '1. Elegir categoría es opcional — el sistema identifica automáticamente el tipo de contenido (enlace, SMS, empleo, anuncio o factura), o puedes seleccionarla para enfocar el análisis.',
       '2. Pega cualquier URL sospechosa, SMS bancario o mensaje de un vendedor.',
       '3. Pulsa Verificar ahora — analizamos redirecciones y la IA explica las señales de alerta.'
     ],
-    plansTitle: 'ATOL Scam & Link Guard · Planes',
+    planTitle: 'ATOL Scam & Link Guard · Planes',
     freeDesc: 'Free ($0/mes): 5 análisis/día, rayos X de enlaces + veredicto IA.',
     persDesc: 'Personal ($2.99/mes): 500 análisis/mes, velocidad prioritaria, hasta 2 dispositivos.',
     famDesc: 'Family ($5.99/mes): 2.000 análisis/mes, hasta 5 dispositivos familiares.',
@@ -334,11 +336,11 @@ export const COPY: Record<LangCode, CopyPack> = {
     plansBtn: 'Piani',
     howTitle: 'Come funziona ATOL Scam & Link Guard',
     howSteps: [
-      '1. Scegli una categoria (Link, SMS, Lavoro, Acquisti o Fattura).',
+      '1. La scelta della categoria è facoltativa — il sistema riconosce automaticamente il tipo di contenuto (link, SMS, lavoro, annuncio o fattura), oppure puoi selezionarla.',
       '2. Incolla un link sospetto, un SMS bancario o un messaggio di un venditore.',
       '3. Tocca Controlla ora — analizziamo i reindirizzamenti e l’IA spiega i rischi.'
     ],
-    plansTitle: 'ATOL Scam & Link Guard · Piani',
+    planTitle: 'ATOL Scam & Link Guard · Piani',
     freeDesc: 'Free ($0/mese): 5 controlli/giorno, raggi X dei link + verdetto IA.',
     persDesc: 'Personal ($2.99/mese): 500 controlli/mese, velocità prioritaria, fino a 2 dispositivi.',
     famDesc: 'Family ($5.99/mese): 2.000 controlli/mese, fino a 5 dispositivi familiari.',
@@ -373,16 +375,16 @@ export const COPY: Record<LangCode, CopyPack> = {
     plansBtn: '料金プラン',
     howTitle: 'ATOL Scam & Link Guard の使い方',
     howSteps: [
-      '1. カテゴリを選択します（リンク、SMS、求人、フリマ、請求書）。',
+      '1. カテゴリの選択は任意です — AIが内容の種類（リンク、SMS、求人、フリマ、請求書）を自動判別します（手動選択も可能）。',
       '2. 不審なURL、銀行通知、宅配SMS、出品者のメッセージを貼り付けます。',
       '3. 「今すぐチェック」をタップ — リンク解析とAIが危険サインを分かりやすく説明します。'
     ],
-    plansTitle: 'ATOL Scam & Link Guard · 料金プラン',
-    freeDesc: 'Free ($0/月)：1日5回まで、リンク詳細解析 + AI判定。',
-    persDesc: 'Personal ($2.99/月)：月500回まで、優先速度、最大2台まで利用可能。',
-    famDesc: 'Family ($5.99/月)：月2,000回まで、家族最大5台まで利用可能。',
+    planTitle: 'ATOL Scam & Link Guard · 料金プラン',
+    freeDesc: 'Free ($0/月): 1日5回まで、リンク詳細解析 + AI判定。',
+    persDesc: 'Personal ($2.99/月): 月500回まで、優先速度、最大2台まで利用可能。',
+    famDesc: 'Family ($5.99/月): 月2,000回まで、家族最大5台まで利用可能。',
     payBtn: '支払う',
-    shieldNote: 'すでに ATOL SHIELD キーをお持ちですか？キーメニューに入力すると追加料金なしで全機能を利用できます。',
+    shieldNote: 'すでに ATOL SHIELD キーをお持ちですか？ キーメニューに入力すると追加料金なしで全機能を利用できます。',
     placeholder: '不審なURL、SMS、銀行通知、求人情報、出品者のメッセージなどを貼り付け...',
     paste: '貼り付け',
     clear: 'クリア',
@@ -399,27 +401,27 @@ export const COPY: Record<LangCode, CopyPack> = {
     linkXray: 'リンク詳細解析',
     history: '最近のチェック',
     proKey: 'アクセスキー',
-    proHint: '無料枠：1日5回まで。ATOL Scam Guard または ATOL SHIELD キーを入力してください。',
+    proHint: '無料枠: 1日5回まで。ATOL Scam Guard または ATOL SHIELD キーを入力してください。',
     save: '保存',
     cats: { links: 'リンク / URL', messages: 'SMS / チャット', jobs: '求人', marketplace: 'フリマ / 売買', business: '請求書 / 法人' },
     sampleScam: '【緊急】お荷物#88412は保管中です。本日中に http://yamato-delivery-check.top より手数料300円をお支払いください。',
     sampleSafe: 'ご注文番号#4920の商品を発送いたしました。配送状況は公式アプリ内の注文履歴からいつでもご確認いただけます。'
   },
-  zh: {
+    zh: {
     mission: '您的网络安全 — 我们的使命',
     tagline: '点击或付款前，一键检测可疑链接、短信、招聘与二手交易骗局',
     howBtn: '使用说明',
     plansBtn: '套餐价格',
     howTitle: 'ATOL Scam & Link Guard 使用方法',
     howSteps: [
-      '1. 选择检测类别（链接、短信、招聘、二手交易或账单）。',
+      '1. 无需手动选择类别 — 系统会自动识别内容类型（链接、短信、招聘、二手交易或账单），也可按需指定以聚焦检测。',
       '2. 粘贴可疑网址、银行短信、快递通知或卖家发来的消息。',
       '3. 点击“立即检测”——深度解析重定向与仿冒域名，AI为您通俗解读风险。'
     ],
-    plansTitle: 'ATOL Scam & Link Guard · 套餐价格',
-    freeDesc: 'Free ($0/月)：每天5次，链接深度透视 + AI风险判定。',
-    persDesc: 'Personal ($2.99/月)：每月500次，高速响应，最多支持2台设备。',
-    famDesc: 'Family ($5.99/月)：每月2,000次，最多支持5台家庭设备。',
+    planTitle: 'ATOL Scam & Link Guard · 套餐价格',
+    freeDesc: 'Free ($0/月): 每天5次，链接深度透视 + AI风险判定。',
+    persDesc: 'Personal ($2.99/月): 每月500次，高速响应，最多支持2台设备。',
+    famDesc: 'Family ($5.99/月): 每月2,000次，最多支持5台家庭设备。',
     payBtn: '支付',
     shieldNote: '已有 ATOL SHIELD 密钥？在密钥菜单中输入即可免费解锁全部功能。',
     placeholder: '粘贴可疑链接、银行短信、招聘信息或卖家发来的消息...',
@@ -451,11 +453,11 @@ export const COPY: Record<LangCode, CopyPack> = {
     plansBtn: '요금제',
     howTitle: 'ATOL Scam & Link Guard 사용 방법',
     howSteps: [
-      '1. 카테고리를 선택하세요 (링크, 문자, 채용, 중고거래, 청구서).',
+      '1. 카테고리 선택은 선택 사항입니다 — 시스템이 콘텐츠 유형(링크, 문자, 채용, 중고거래, 청구서)을 자동으로 인식하거나 직접 지정할 수 있습니다.',
       '2. 의심스러운 URL, 은행·택배 문자, 판매자 메시지를 붙여넣으세요.',
       '3. 지금 검사를 누르면 링크 정밀 분석과 AI가 위험 신호를 알기 쉽게 설명합니다.'
     ],
-    plansTitle: 'ATOL Scam & Link Guard · 요금제',
+    planTitle: 'ATOL Scam & Link Guard · 요금제',
     freeDesc: 'Free ($0/월): 하루 5회, 링크 정밀 분석 + AI 판정.',
     persDesc: 'Personal ($2.99/월): 월 500회, 우선 처리 속도, 최대 2대 기기.',
     famDesc: 'Family ($5.99/월): 월 2,000회, 최대 5대 가족 기기 지원.',
@@ -490,11 +492,11 @@ export const COPY: Record<LangCode, CopyPack> = {
     plansBtn: 'แพ็กเกจ',
     howTitle: 'วิธีใช้งาน ATOL Scam & Link Guard',
     howSteps: [
-      '1. เลือกหมวดหมู่ (ลิงก์, SMS, สมัครงาน, ซื้อขายออนไลน์ หรือใบแจ้งหนี้)',
+      '1. ไม่จำเป็นต้องเลือกหมวดหมู่ — ระบบจะวิเคราะห์ประเภทเนื้อหาอัตโนมัติ (ลิงก์, SMS, สมัครงาน, ซื้อขาย หรือใบแจ้งหนี้) หรือเลือกเองเพื่อเน้นการตรวจสอบ',
       '2. วางลิงก์ที่น่าสงสัย SMS ธนาคาร ขนส่ง หรือข้อความจากผู้ขาย',
       '3. กด ตรวจสอบทันที — ระบบจะวิเคราะห์ลิงก์ซ่อนเร้นและให้ AI อธิบายความเสี่ยง'
     ],
-    plansTitle: 'ATOL Scam & Link Guard · แพ็กเกจ',
+    planTitle: 'ATOL Scam & Link Guard · แพ็กเกจ',
     freeDesc: 'Free ($0/เดือน): 5 ครั้ง/วัน เอกซเรย์ลิงก์ + ผลวิเคราะห์ AI',
     persDesc: 'Personal ($2.99/เดือน): 500 ครั้ง/เดือน ความเร็วพิเศษ สูงสุด 2 อุปกรณ์',
     famDesc: 'Family ($5.99/เดือน): 2,000 ครั้ง/เดือน สูงสุด 5 อุปกรณ์ในครอบครัว',
@@ -522,6 +524,8 @@ export const COPY: Record<LangCode, CopyPack> = {
     sampleScam: 'ด่วน! พัสดุ #88412 ของคุณถูกระงับ กรุณาชำระค่าธรรมเนียม 95 บาทที่ http://kerry-express-verify.top ภายในวันนี้',
     sampleSafe: 'สวัสดี คำสั่งซื้อ #4920 ของคุณจัดส่งแล้ว สามารถติดตามสถานะได้ตลอดเวลาผ่านแอปทางการในเมนูคำสั่งซื้อของฉัน'
   }
+
+
 };
 
 export function detectLang(): LangCode {
