@@ -174,26 +174,25 @@ export default function App() {
     : result.risk_level === 'DANGEROUS' ? t.danger
     : result.risk_level === 'SUSPICIOUS' ? t.suspicious
     : t.safe;
-                            
 
   return (
     <div style={{ minHeight: '100vh', background: 'radial-gradient(circle at 50% 0%, #0f1f3a 0%, #060b19 55%)', color: '#f8fafc', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+      <style>{`@keyframes atolPulse { 0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 8px #34d399; } 50% { opacity: 0.35; transform: scale(0.82); box-shadow: 0 0 2px #10b981; } }`}</style>
       <div style={{ maxWidth: 560, margin: '0 auto', padding: '14px 12px 54px' }}>
         <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 10 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <img src="/icon-512.png" alt="ATOL" width={42} height={42} style={{ borderRadius: 11, flexShrink: 0, objectFit: 'cover' }} />
+            <img src="/icon-512.png" alt="ATOL" width={42} height={42} style={{ borderRadius: 11, flexShrink: 0, objectFit: 'cover', border: '1px solid rgba(52, 211, 153, 0.35)', boxShadow: '0 0 14px rgba(52, 211, 153, 0.18)' }} />
             <div>
               <div style={{ fontWeight: 900, fontSize: 16.5, letterSpacing: '-0.01em', color: '#34d399' }}>ATOL Scam &amp; Link Guard</div>
-              
-              <div style={{ fontSize: 10.5, fontWeight: 700, color: '#10b981', letterSpacing: '0.03em' }}>
-                ● GUARD ACTIVE · PLAN: {badgeLabel}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 10.5, fontWeight: 700, color: '#10b981', letterSpacing: '0.03em', marginTop: 1 }}>
+                <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#34d399', display: 'inline-block', animation: 'atolPulse 2s ease-in-out infinite' }} />
+                <span>GUARD ACTIVE · PLAN: {badgeLabel}</span>
               </div>
             </div>
           </div>
 
           <button
             onClick={() => { const next = panel === 'key' ? 'none' : 'key'; setPanel(next); if (next === 'key' && isAdmin) loadAdmin(); }}
-            
             style={{
               display: 'flex', alignItems: 'center', gap: 5, padding: '7px 11px', borderRadius: 10,
               border: `1px solid ${isAdmin ? '#f59e0b88' : apiKey ? '#2dd4bf66' : '#334155'}`,
@@ -214,6 +213,7 @@ export default function App() {
         }}>
           {t.mission}
         </div>
+
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 5, marginBottom: 10 }}>
           {LANGUAGES.map((item) => (
             <button
@@ -257,7 +257,6 @@ export default function App() {
             </button>
           )}
         </div>
-        
 
         <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.45, margin: '0 0 12px', textAlign: 'center' }}>{t.tagline}</p>
 
@@ -269,9 +268,8 @@ export default function App() {
         )}
 
         {!isTwa && panel === 'plans' && (
-
           <div style={{ background: '#0f172a', border: '1px solid #f59e0b66', borderRadius: 14, padding: 12, marginBottom: 12, fontSize: 12.5, lineHeight: 1.5 }}>
-            <div style={{ fontWeight: 800, color: '#fbbf24', marginBottom: 8 }}>{t.plansTitle}</div>
+            <div style={{ fontWeight: 800, color: '#fbbf24', marginBottom: 8 }}>{t.planTitle}</div>
             <div style={{ color: '#cbd5e1', marginBottom: 8, padding: '7px 9px', borderRadius: 9, background: '#070b14' }}>
               • {t.freeDesc}
             </div>
@@ -287,11 +285,12 @@ export default function App() {
                 {t.payBtn} $5.99
               </a>
             </div>
-            <div style={{ fontSize: 11.5, color: '#94a3b8', borderTop: '1px solid #1e293b', paddingTop: 6 }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: '#34d399', borderTop: '1px solid rgba(52, 211, 153, 0.25)', paddingTop: 7 }}>
               {t.shieldNote}
             </div>
           </div>
         )}
+
 
           {panel === 'key' && (
           <div style={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: 14, padding: 14, marginBottom: 14 }}>
