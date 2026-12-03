@@ -43,6 +43,33 @@ export default function App() {
   useEffect(() => {
     recordVisit();
   }, []);
+    useEffect(() => {
+    const playClickSound = () => {
+      try {
+        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(620, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.04);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.05);
+        setTimeout(() => ctx.close().catch(() => {}), 80);
+      } catch {}
+    };
+    const onBtnClick = (e: MouseEvent) => {
+      if ((e.target as HTMLElement | null)?.closest('button')) playClickSound();
+    };
+    document.addEventListener('click', onBtnClick, true);
+    return () => document.removeEventListener('click', onBtnClick, true);
+  }, []);
+
 
   useEffect(() => {
     if (!apiKey) { setWho(null); return; }
