@@ -24,7 +24,7 @@ export interface CopyPack {
   plansBtn: string;
   howTitle: string;
   howSteps: [string, string, string];
-  plansTitle: string;
+  planTitle: string;
   freeDesc: string;
   persDesc: string;
   famDesc: string;
