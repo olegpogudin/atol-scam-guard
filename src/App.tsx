@@ -71,10 +71,15 @@ export default function App() {
   }, []);
 
 
-  useEffect(() => {
+useEffect(() => {
     if (!apiKey) { setWho(null); return; }
-    fetchWhoAmI(apiKey).then(setWho).catch(() => setWho(null));
+    let cancelled = false;
+    fetchWhoAmI(apiKey)
+      .then((res) => { if (!cancelled) setWho(res); })
+      .catch(() => { if (!cancelled) setWho(null); });
+    return () => { cancelled = true; };
   }, [apiKey]);
+  
 
   const loadAdmin = async () => {
     setAdminBusy(true);
