@@ -295,6 +295,11 @@ useEffect(() => {
               title: 'รับประกันความเป็นนิรนามของคุณใน ECOSYSTEM ATOL',
               body: 'เราไม่ต้องการข้อมูลส่วนบุคคล บัญชี หรือรหัสผ่านในการเข้าใช้งาน อีเมลของคุณจะถูกใช้เพียงครั้งเดียวเพื่อส่งคีย์การเข้าถึงเท่านั้น โปรดเก็บรักษาคีย์ของคุณไว้อย่างปลอดภัย เราไม่เก็บสำเนาเพื่อความเป็นส่วนตัวของคุณ',
             },
+            hi: {
+              title: 'ECOSYSTEM ATOL में आपकी गोपनीयता की पूर्ण गारंटी है',
+              body: 'हमारी सेवाओं का उपयोग करने के लिए किसी व्यक्तिगत डेटा, खाते या पासवर्ड की आवश्यकता नहीं है। आपका ईमेल केवल एक बार आपकी एक्सेस कुंजी भेजने के लिए उपयोग किया जाता है और कभी सहेजा नहीं जाता। कृपया अपनी कुंजी सुरक्षित रखें — आपकी गोपनीयता की रक्षा के लिए हम इसकी कोई प्रति नहीं रखते।',
+            },
+
           };
           const b = anonMap[lang] || anonMap.en;
           return (
@@ -687,7 +692,8 @@ useEffect(() => {
             {legal === 'terms' && (isTwa
                 ? 'ATOL Scam & Link Guard Terms: Free tier includes 5 checks/day. Personal (500 checks/mo, up to 2 devices) and Family (2,000 checks/mo, up to 5 devices) are personal-use subscriptions activated via Access Key. Automated scraping or key sharing outside tier limits is prohibited.'
                 : 'ATOL Scam & Link Guard Terms: Free tier includes 5 checks/day. Personal ($2.99/mo, 500 checks, up to 2 devices) and Family ($5.99/mo, 2,000 checks, up to 5 devices) are personal-use subscriptions. Automated scraping or key sharing outside tier limits is prohibited.')}
-              {legal === 'privacy' && 'Privacy Policy: Submitted text and URLs are transmitted over HTTPS to ATOL servers and AI analysis models solely to generate your real-time verdict. Check history is stored in your browser localStorage so you can review recent checks offline.'}
+              {legal === 'privacy' && 'Privacy Policy: Submitted text and URLs are transmitted over HTTPS to ATOL servers and AI analysis models solely to generate your real-time verdict. Recent check history is kept only in temporary session memory (RAM) while the app is open and is automatically cleared when you close or refresh the page.'}
+
               
               
               {legal === 'refund' && 'ATOL Scam & Link Guard Refund Policy: Digital access keys are delivered immediately upon payment. Full refunds are issued within 48 hours if the service is technically unavailable via support@atolshield.online.'}
