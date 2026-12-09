@@ -211,14 +211,37 @@ useEffect(() => {
     <div style={{ minHeight: '100vh', background: 'radial-gradient(circle at 50% 0%, #0f1f3a 0%, #060b19 55%)', color: '#f8fafc', fontFamily: 'system-ui, -apple-system, sans-serif' }}>
       <style>{`@keyframes atolPulse { 0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 8px #34d399; } 50% { opacity: 0.35; transform: scale(0.82); box-shadow: 0 0 2px #10b981; } }`}</style>
       <div style={{ maxWidth: 560, margin: '0 auto', padding: '14px 12px 54px' }}>
+        
         <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 10 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <img src="/icon-512.png" alt="ATOL" width={42} height={42} style={{ borderRadius: 11, flexShrink: 0, objectFit: 'cover', border: '1px solid rgba(52, 211, 153, 0.35)', boxShadow: '0 0 14px rgba(52, 211, 153, 0.18)' }} />
-            <div>
-              <div style={{ fontWeight: 900, fontSize: 16.5, letterSpacing: '-0.01em', color: '#34d399' }}>ATOL Scam &amp; Link Guard</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 10.5, fontWeight: 700, color: '#10b981', letterSpacing: '0.03em', marginTop: 1 }}>
-                <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#34d399', display: 'inline-block', animation: 'atolPulse 2s ease-in-out infinite' }} />
-                <span>GUARD ACTIVE · PLAN: {badgeLabel}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+            <img src="/icon-512.png" alt="ATOL" width={42} height={42} style={{ borderRadius: 11, flexShrink: 0, objectFit: 'cover', border: '1px solid rgba(52, 211, 153, 0.45)', boxShadow: '0 0 16px rgba(52, 211, 153, 0.25)' }} />
+            <div style={{ minWidth: 0 }}>
+              <div style={{
+                fontWeight: 900,
+                fontSize: 17.5,
+                letterSpacing: '0.02em',
+                lineHeight: 1.1,
+                background: 'linear-gradient(180deg, #a7f3d0 0%, #34d399 45%, #059669 100%)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                filter: 'drop-shadow(0 1px 0 #064e3b) drop-shadow(0 2px 0 #022c22) drop-shadow(0 5px 10px rgba(16, 185, 129, 0.4))'
+              }}>
+                ATOL Scam &amp; Link Guard
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, flexWrap: 'wrap' }}>
+                <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#34d399', display: 'inline-block', animation: 'atolPulse 2s ease-in-out infinite', flexShrink: 0 }} />
+                <span style={{
+                  fontSize: 13.5,
+                  fontWeight: 900,
+                  color: '#34d399',
+                  letterSpacing: '0.04em',
+                  textShadow: '0 1px 0 #064e3b, 0 2px 6px rgba(16, 185, 129, 0.4)'
+                }}>
+                  GUARD ACTIVE
+                </span>
+                <span style={{ fontSize: 10.5, fontWeight: 800, color: '#7dd3fc', letterSpacing: '0.04em' }}>
+                  · PLAN: {badgeLabel}
+                </span>
               </div>
             </div>
           </div>
@@ -226,10 +249,19 @@ useEffect(() => {
           <button
             onClick={() => { const next = panel === 'key' ? 'none' : 'key'; setPanel(next); if (next === 'key' && isAdmin) loadAdmin(); }}
             style={{
-              display: 'flex', alignItems: 'center', gap: 5, padding: '7px 11px', borderRadius: 10,
-              border: `1px solid ${isAdmin ? '#f59e0b88' : apiKey ? '#2dd4bf66' : '#334155'}`,
-              background: isAdmin ? '#f59e0b22' : apiKey ? '#2dd4bf1a' : '#0f172a',
-              color: isAdmin ? '#fbbf24' : apiKey ? '#2dd4bf' : '#cbd5e1',
+              display: 'inline-flex', alignItems: 'center', gap: 5, padding: '8px 12px', borderRadius: 11, flexShrink: 0,
+              border: `1px solid ${isAdmin ? 'rgba(251, 191, 36, 0.65)' : apiKey ? 'rgba(52, 211, 153, 0.6)' : 'rgba(56, 189, 248, 0.45)'}`,
+              background: isAdmin
+                ? 'linear-gradient(180deg, rgba(120, 53, 15, 0.96) 0%, rgba(69, 26, 3, 0.99) 100%)'
+                : apiKey
+                  ? 'linear-gradient(180deg, rgba(6, 95, 70, 0.96) 0%, rgba(2, 44, 34, 0.99) 100%)'
+                  : 'linear-gradient(180deg, rgba(30, 58, 95, 0.96) 0%, rgba(15, 23, 42, 0.99) 100%)',
+              boxShadow: isAdmin
+                ? 'inset 0 1px 0 rgba(254, 240, 138, 0.28), 0 4px 0 #451a03, 0 6px 14px rgba(245, 158, 11, 0.3)'
+                : apiKey
+                  ? 'inset 0 1px 0 rgba(167, 243, 208, 0.28), 0 4px 0 #022c22, 0 6px 14px rgba(16, 185, 129, 0.3)'
+                  : 'inset 0 1px 0 rgba(186, 230, 253, 0.22), 0 4px 0 #082f49, 0 6px 14px rgba(2, 132, 199, 0.25)',
+              color: isAdmin ? '#fef08a' : apiKey ? '#a7f3d0' : '#e0f2fe',
               fontSize: 12, fontWeight: 800, cursor: 'pointer'
             }}
           >
@@ -239,8 +271,10 @@ useEffect(() => {
         </header>
 
         <div style={{
-          textAlign: 'center', padding: '6px 10px', borderRadius: 10, marginBottom: 10,
-          border: '1px solid #f59e0b66', background: 'linear-gradient(90deg, #f59e0b14, #f59e0b24, #f59e0b14)',
+          textAlign: 'center', padding: '7px 10px', borderRadius: 11, marginBottom: 10,
+          border: '1px solid rgba(251, 191, 36, 0.45)',
+          background: 'linear-gradient(180deg, rgba(120, 53, 15, 0.28) 0%, rgba(69, 26, 3, 0.45) 100%)',
+          boxShadow: 'inset 0 1px 0 rgba(254, 240, 138, 0.15)',
           fontSize: 11.5, fontWeight: 800, color: '#fbbf24', letterSpacing: '0.02em'
         }}>
           {t.mission}
@@ -296,10 +330,9 @@ useEffect(() => {
               body: 'เราไม่ต้องการข้อมูลส่วนบุคคล บัญชี หรือรหัสผ่านในการเข้าใช้งาน อีเมลของคุณจะถูกใช้เพียงครั้งเดียวเพื่อส่งคีย์การเข้าถึงเท่านั้น โปรดเก็บรักษาคีย์ของคุณไว้อย่างปลอดภัย เราไม่เก็บสำเนาเพื่อความเป็นส่วนตัวของคุณ',
             },
             hi: {
-              title: 'ECOSYSTEM ATOL में आपकी गोपनीयता की पूर्ण गारंटी है',
-              body: 'हमारी सेवाओं का उपयोग करने के लिए किसी व्यक्तिगत डेटा, खाते या पासवर्ड की आवश्यकता नहीं है। आपका ईमेल केवल एक बार आपकी एक्सेस कुंजी भेजने के लिए उपयोग किया जाता है और कभी सहेजा नहीं जाता। कृपया अपनी कुंजी सुरक्षित रखें — आपकी गोपनीयता की रक्षा के लिए हम इसकी कोई प्रति नहीं रखते।',
+              title: 'ECOSYSTEM ATOL में आपकी गोपनीयता की पूरी गारंटी है',
+              body: 'हमारी सेवाओं के उपयोग के लिए व्यक्तिगत डेटा, खाते या पासवर्ड की आवश्यकता नहीं है। आपका ईमेल केवल एक बार एक्सेस कुंजी भेजने के लिए उपयोग किया जाता है और सहेजा नहीं जाता। कृपया अपनी कुंजी सुरक्षित रखें — हम आपकी गोपनीयता के लिए इसकी प्रतियां नहीं रखते।',
             },
-
           };
           const b = anonMap[lang] || anonMap.en;
           return (
@@ -341,14 +374,16 @@ useEffect(() => {
           ))}
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: isTwa ? '1fr' : '1fr 1fr', gap: 8, marginBottom: 10 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: isTwa ? '1fr' : '1fr 1fr', gap: 8, marginBottom: 12 }}>
           <button
             onClick={() => setPanel(panel === 'guide' ? 'none' : 'guide')}
             style={{
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '9px 10px', borderRadius: 10,
-              border: panel === 'guide' ? '1px solid #38bdf8' : '1px solid #1e293b',
-              background: panel === 'guide' ? '#38bdf81f' : '#0f172a', color: panel === 'guide' ? '#38bdf8' : '#cbd5e1',
-              fontSize: 12.5, fontWeight: 700, cursor: 'pointer'
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '10px 10px', borderRadius: 12,
+              border: '1px solid rgba(56, 189, 248, 0.5)',
+              background: 'linear-gradient(180deg, rgba(12, 74, 110, 0.95) 0%, rgba(8, 47, 73, 0.98) 100%)',
+              boxShadow: 'inset 0 1px 0 rgba(186, 230, 253, 0.25), 0 4px 0 #082f49, 0 6px 14px rgba(14, 165, 233, 0.28)',
+              color: '#e0f2fe',
+              fontSize: 12.5, fontWeight: 800, cursor: 'pointer'
             }}
           >
             <HelpCircle size={14} /> {t.howBtn}
@@ -357,9 +392,11 @@ useEffect(() => {
             <button
               onClick={() => setPanel(panel === 'plans' ? 'none' : 'plans')}
               style={{
-                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '9px 10px', borderRadius: 10,
-                border: '1px solid #f59e0b88',
-                background: panel === 'plans' ? '#f59e0b33' : '#f59e0b1a', color: '#fbbf24',
+                display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '10px 10px', borderRadius: 12,
+                border: '1px solid rgba(251, 191, 36, 0.55)',
+                background: 'linear-gradient(180deg, rgba(120, 53, 15, 0.95) 0%, rgba(69, 26, 3, 0.98) 100%)',
+                boxShadow: 'inset 0 1px 0 rgba(254, 240, 138, 0.28), 0 4px 0 #451a03, 0 6px 14px rgba(245, 158, 11, 0.3)',
+                color: '#fef08a',
                 fontSize: 12.5, fontWeight: 800, cursor: 'pointer'
               }}
             >
@@ -367,6 +404,7 @@ useEffect(() => {
             </button>
           )}
         </div>
+
 
         <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.45, margin: '0 0 12px', textAlign: 'center' }}>{t.tagline}</p>
 
