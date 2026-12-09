@@ -548,27 +548,51 @@ useEffect(() => {
             }}
           />
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 8 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 10 }}>
             <button
               onClick={() => { setText(t.sampleScam); handleScan(t.sampleScam); }}
-              style={{ padding: '8px 10px', borderRadius: 9, border: '1px solid #ef444444', background: '#ef444418', color: '#fca5a5', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}
+              style={{
+                padding: '10px 10px',
+                borderRadius: 12,
+                border: '1px solid rgba(251, 113, 133, 0.55)',
+                background: 'linear-gradient(180deg, rgba(136, 19, 55, 0.95) 0%, rgba(76, 5, 25, 0.98) 100%)',
+                boxShadow: 'inset 0 1px 0 rgba(254, 205, 211, 0.28), 0 4px 0 #4c0519, 0 6px 14px rgba(244, 63, 94, 0.28)',
+                color: '#fecdd3',
+                fontSize: 12.5,
+                fontWeight: 800,
+                cursor: 'pointer'
+              }}
             >
               {t.testScam}
             </button>
             <button
               onClick={() => { setText(t.sampleSafe); handleScan(t.sampleSafe); }}
-              style={{ padding: '8px 10px', borderRadius: 9, border: '1px solid #10b98144', background: '#10b98118', color: '#6ee7b7', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}
+              style={{
+                padding: '10px 10px',
+                borderRadius: 12,
+                border: '1px solid rgba(52, 211, 153, 0.55)',
+                background: 'linear-gradient(180deg, rgba(6, 95, 70, 0.95) 0%, rgba(2, 44, 34, 0.98) 100%)',
+                boxShadow: 'inset 0 1px 0 rgba(167, 243, 208, 0.28), 0 4px 0 #022c22, 0 6px 14px rgba(16, 185, 129, 0.28)',
+                color: '#a7f3d0',
+                fontSize: 12.5,
+                fontWeight: 800,
+                cursor: 'pointer'
+              }}
             >
               {t.testSafe}
             </button>
           </div>
 
-          <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
+          <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
             <button
               onClick={handlePaste}
               style={{
                 flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-                padding: '9px 12px', borderRadius: 10, border: '1px solid #334155', background: '#1e293b', color: '#e2e8f0', fontSize: 13, fontWeight: 700, cursor: 'pointer'
+                padding: '10px 12px', borderRadius: 12,
+                border: '1px solid rgba(56, 189, 248, 0.5)',
+                background: 'linear-gradient(180deg, rgba(12, 74, 110, 0.95) 0%, rgba(8, 47, 73, 0.98) 100%)',
+                boxShadow: 'inset 0 1px 0 rgba(186, 230, 253, 0.25), 0 4px 0 #082f49, 0 6px 14px rgba(14, 165, 233, 0.25)',
+                color: '#e0f2fe', fontSize: 13, fontWeight: 800, cursor: 'pointer'
               }}
             >
               <ClipboardPaste size={15} /> {t.paste}
@@ -577,7 +601,13 @@ useEffect(() => {
               <button
                 onClick={() => { setText(''); setResult(null); setError(''); }}
                 aria-label={t.clear}
-                style={{ padding: '9px 12px', borderRadius: 10, border: '1px solid #334155', background: '#0f172a', color: '#94a3b8', cursor: 'pointer' }}
+                style={{
+                  padding: '10px 12px', borderRadius: 12,
+                  border: '1px solid rgba(148, 163, 184, 0.45)',
+                  background: 'linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%)',
+                  boxShadow: 'inset 0 1px 0 rgba(226, 232, 240, 0.2), 0 4px 0 #090d16',
+                  color: '#cbd5e1', cursor: 'pointer'
+                }}
               >
                 <Trash2 size={15} />
               </button>
@@ -588,14 +618,23 @@ useEffect(() => {
             onClick={() => handleScan()}
             disabled={loading || !text.trim()}
             style={{
-              width: '100%', marginTop: 10, padding: '12px 16px', borderRadius: 12, border: 'none',
-              background: loading || !text.trim() ? '#1e293b' : 'linear-gradient(135deg,#0ea5e9,#2dd4bf)',
-              color: loading || !text.trim() ? '#64748b' : '#041019', fontSize: 15, fontWeight: 800,
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, cursor: loading || !text.trim() ? 'not-allowed' : 'pointer'
+              width: '100%', marginTop: 12, padding: '12px 16px', borderRadius: 12,
+              border: loading || !text.trim() ? '1px solid rgba(56, 189, 248, 0.45)' : '1px solid rgba(110, 231, 183, 0.7)',
+              background: loading || !text.trim()
+                ? 'linear-gradient(180deg, rgba(12, 74, 110, 0.85) 0%, rgba(8, 47, 73, 0.95) 100%)'
+                : 'linear-gradient(180deg, rgba(16, 185, 129, 0.98) 0%, rgba(5, 150, 105, 0.99) 100%)',
+              boxShadow: loading || !text.trim()
+                ? 'inset 0 1px 0 rgba(186, 230, 253, 0.22), 0 4px 0 #082f49, 0 6px 14px rgba(2, 6, 23, 0.45)'
+                : 'inset 0 1px 0 rgba(209, 250, 229, 0.4), 0 4px 0 #064e3b, 0 6px 18px rgba(16, 185, 129, 0.38)',
+              color: loading || !text.trim() ? '#7dd3fc' : '#ffffff',
+              fontSize: 15, fontWeight: 800,
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+              cursor: loading || !text.trim() ? 'not-allowed' : 'pointer'
             }}
           >
             <Sparkles size={17} /> {loading ? t.scanning : t.scanBtn}
           </button>
+
         </div>
 
         {error && (
