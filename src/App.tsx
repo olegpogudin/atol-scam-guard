@@ -43,7 +43,8 @@ export default function App() {
   
 
   const t = COPY[lang];
-  const isTwa = typeof window !== 'undefined' && (document.referrer.startsWith('android-app://') || new URLSearchParams(window.location.search).get('twa') === '1');
+  const isTwa = typeof window !== 'undefined' && (document.referrer.startsWith('android-app://') || new URLSearchParams(window.location.search).get('twa') === '1' || window.matchMedia('(display-mode: standalone)').matches);
+  
   
   useEffect(() => {
     recordVisit();
