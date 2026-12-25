@@ -339,6 +339,23 @@ useEffect(() => {
             {badgeLabel}
           </button>
         </header>
+        {(() => {
+          const qsMap: Record<string, { title: string; steps: string }> = {
+            en: { title: '⚡ Quick Start (3 Steps)', steps: '1. Choose category below → 2. Paste suspicious link, SMS or email → 3. Tap Scan to get instant AI verdict.' },
+            uk: { title: '⚡ Швидкий старт (3 кроки)', steps: '1. Оберіть категорію нижче → 2. Вставте підозріле посилання, SMS або лист → 3. Натисніть перевірку для миттєвого вердикту ШІ.' },
+            ru: { title: '⚡ Быстрый старт (3 шага)', steps: '1. Выберите категорию ниже → 2. Вставьте подозрительную ссылку, SMS или письмо → 3. Нажмите проверку для мгновенного вердикта ИИ.' },
+            pl: { title: '⚡ Szybki start (3 kroki)', steps: '1. Wybierz kategorię poniżej → 2. Wklej podejrzany link, SMS lub e-mail → 3. Kliknij Skanuj, aby uzyskać werdykt AI.' },
+            de: { title: '⚡ Schnellstart (3 Schritte)', steps: '1. Kategorie wählen → 2. Verdächtigen Link, SMS oder E-Mail einfügen → 3. Scannen tippen für sofortiges KI-Urteil.' },
+            fr: { title: '⚡ Démarrage rapide (3 étapes)', steps: '1. Choisissez une catégorie → 2. Collez le lien, SMS ou e-mail suspect → 3. Appuyez sur Analyser pour le verdict IA.' },
+          };
+          const qs = qsMap[lang] || qsMap.en;
+          return (
+            <div style={{ padding: '9px 12px', borderRadius: 11, marginBottom: 10, border: '1px solid rgba(52, 211, 153, 0.38)', background: 'linear-gradient(180deg, rgba(6, 78, 59, 0.35) 0%, rgba(2, 44, 34, 0.45) 100%)', fontSize: 11.5, lineHeight: 1.45, color: '#d1fae5' }}>
+              <div style={{ fontWeight: 800, color: '#34d399', marginBottom: 2 }}>{qs.title}</div>
+              <div>{qs.steps}</div>
+            </div>
+          );
+        })()}
 
         <div style={{
           textAlign: 'center', padding: '7px 10px', borderRadius: 11, marginBottom: 10,
