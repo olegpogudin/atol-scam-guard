@@ -19,10 +19,10 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Generate Keystore
+      - name: Verify Keystore
         run: |
-          keytool -genkeypair -v -keystore android.keystore -alias atol -keyalg RSA -keysize 2048 -validity 10000 -storepass atol2026 -keypass atol2026 -dname "CN=Oleh Pohudin, OU=ATOL, O=ATLAS OLEG, L=Kryvyi Rih, C=UA"
-          keytool -list -v -keystore android.keystore -alias atol -storepass atol2026 | grep "SHA256:"
+          keytool -list -v -keystore android.keystore -alias atol -storepass atol2026 | grep "SHA1:"
+          
       - name: Configure and Build TWA
         env:
           BUBBLEWRAP_KEYSTORE_PASSWORD: atol2026
