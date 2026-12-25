@@ -19,8 +19,9 @@
     "path": "./android.keystore",
     "alias": "atol"
   },
-  "appVersionName": "1.0.0",
-  "appVersionCode": 1,
+  "appVersionName": "1.0.2",
+  "appVersionCode": 3,
+  
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://atol-scam-guard.vercel.app/manifest.webmanifest",
