@@ -122,7 +122,8 @@ useEffect(() => {
     setResult(null);
     
     try {
-      const res = await checkScam(payload, activeCat);
+      const res = await checkScam(payload, activeCat, lang);
+      
       setResult(res);
       setHistory((prev) => [{
         id: `${Date.now()}`,
