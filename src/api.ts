@@ -94,7 +94,7 @@ async function fetchWithTimeout(url: string, init: RequestInit, ms = 65000): Pro
   }
 }
 
-export async function checkScam(text: string, category: ScamCategory): Promise<ScamResult> {
+export async function checkScam(text: string, category: ScamCategory, lang: string = 'en'): Promise<ScamResult> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   const key = getSavedKey();
   if (key) headers['X-API-Key'] = key;
@@ -102,8 +102,9 @@ export async function checkScam(text: string, category: ScamCategory): Promise<S
   const res = await fetchWithTimeout(`${API_BASE}/api/scam-guard/check`, {
     method: 'POST',
     headers,
-    body: JSON.stringify({ text, category }),
+    body: JSON.stringify({ text, category, lang }),
   });
+  
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(parseApiError(res.status, data));
 
