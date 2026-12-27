@@ -287,7 +287,8 @@ useEffect(() => {
             <img
               src="/banner-scam-guard.jpg"
               alt="ATOL Scam & Link Guard"
-              style={{ width: '100%', aspectRatio: '16 / 7', maxHeight: 240, objectFit: 'cover', display: 'block' }}
+              style={{ width: '100%', height: 'auto', display: 'block' }}
+              
             />
           </div>
           <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 10 }}>
