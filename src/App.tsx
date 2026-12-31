@@ -312,22 +312,8 @@ useEffect(() => {
 
           <button
             onClick={() => { const next = panel === 'key' ? 'none' : 'key'; setPanel(next); if (next === 'key' && isAdmin) loadAdmin(); }}
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: 5, padding: '8px 12px', borderRadius: 11, flexShrink: 0,
-              border: `1px solid ${isAdmin ? 'rgba(251, 191, 36, 0.65)' : apiKey ? 'rgba(52, 211, 153, 0.6)' : 'rgba(56, 189, 248, 0.45)'}`,
-              background: isAdmin
-                ? 'linear-gradient(180deg, rgba(120, 53, 15, 0.96) 0%, rgba(69, 26, 3, 0.99) 100%)'
-                : apiKey
-                  ? 'linear-gradient(180deg, rgba(6, 95, 70, 0.96) 0%, rgba(2, 44, 34, 0.99) 100%)'
-                  : 'linear-gradient(180deg, rgba(30, 58, 95, 0.96) 0%, rgba(15, 23, 42, 0.99) 100%)',
-              boxShadow: isAdmin
-                ? 'inset 0 1px 0 rgba(254, 240, 138, 0.28), 0 4px 0 #451a03, 0 6px 14px rgba(245, 158, 11, 0.3)'
-                : apiKey
-                  ? 'inset 0 1px 0 rgba(167, 243, 208, 0.28), 0 4px 0 #022c22, 0 6px 14px rgba(16, 185, 129, 0.3)'
-                  : 'inset 0 1px 0 rgba(186, 230, 253, 0.22), 0 4px 0 #082f49, 0 6px 14px rgba(2, 132, 199, 0.25)',
-              color: isAdmin ? '#fef08a' : apiKey ? '#a7f3d0' : '#e0f2fe',
-              fontSize: 12, fontWeight: 800, cursor: 'pointer'
-            }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '5px 11px', borderRadius: 999, flexShrink: 0, border: `1px solid ${isAdmin ? 'rgba(251, 191, 36, 0.7)' : apiKey ? 'rgba(52, 211, 153, 0.7)' : 'rgba(56, 189, 248, 0.65)'}`, background: isAdmin ? 'linear-gradient(180deg, rgba(180, 83, 9, 0.9) 0%, rgba(120, 53, 15, 0.95) 100%)' : apiKey ? 'linear-gradient(180deg, rgba(6, 95, 70, 0.9) 0%, rgba(6, 78, 59, 0.95) 100%)' : 'linear-gradient(180deg, rgba(30, 58, 138, 0.85) 0%, rgba(15, 23, 42, 0.96) 100%)', boxShadow: isAdmin ? '0 3px 10px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25)' : apiKey ? '0 3px 10px rgba(16, 185, 129, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25)' : '0 3px 10px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22)', color: isAdmin ? '#fef08a' : apiKey ? '#a7f3d0' : '#e0f2fe', fontSize: 11, fontWeight: 800, cursor: 'pointer' }}
+
           >
             <KeyRound size={14} />
             {badgeLabel}
