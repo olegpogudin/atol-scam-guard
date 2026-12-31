@@ -15,8 +15,9 @@ import { AtolHumanGate } from './components/AtolHumanGate';
 
 const CAT_ORDER: ScamCategory[] = ['links', 'messages', 'jobs', 'marketplace', 'business'];
 
-const PAY_PERSONAL_URL = 'https://' + 'app.agentaos.ai/pay/aDgb-xafLLZwz9uIrMjAMA';
-const PAY_FAMILY_URL = 'https://' + 'app.agentaos.ai/pay/J0LQrI0QkRUN2u-XtAesnQ';
+const PAY_PERSONAL_URL = 'https://' + 'app.agentaos.ai/pay/YHu6Xv_SEAkdV6JUYBWskQ';
+const PAY_FAMILY_URL = 'https://' + 'app.agentaos.ai/pay/Kb6ae1kOSg5vGLMwIQuT_A';
+
 
 
 
