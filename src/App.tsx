@@ -149,6 +149,11 @@ useEffect(() => {
   const handleSaveKey = async () => {
     const clean = keyInput.trim();
     if (!clean) { handleResetKey(); return; }
+    const low = clean.toLowerCase();
+    if (low.startsWith('ds_') || low.startsWith('cf_') || low.startsWith('atol_lite_')) {
+      setError('This key is for another ATOL app. Use a Scam Guard or Ecosystem Bundle key.');
+      return;
+    }
     try {
       const info = await fetchWhoAmI(clean);
       setSavedKey(clean);
@@ -161,6 +166,7 @@ useEffect(() => {
       setError(e instanceof Error ? e.message : 'Invalid key');
     }
   };
+
   
 
   const handleIssueKey = async () => {
@@ -498,13 +504,13 @@ useEffect(() => {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 8, padding: '8px 9px', borderRadius: 9, background: '#070b14', border: '1px solid #1e293b' }}>
               <span style={{ color: '#e2e8f0' }}>{t.persDesc}</span>
               <a href={PAY_PERSONAL_URL} target="_blank" rel="noreferrer" style={{ padding: '7px 12px', borderRadius: 8, background: '#2dd4bf', color: '#041019', fontWeight: 800, fontSize: 12, textDecoration: 'none', flexShrink: 0 }}>
-                {t.payBtn} $2.99
+                {t.payBtn} $2.49
               </a>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 8, padding: '8px 9px', borderRadius: 9, background: '#070b14', border: '1px solid #f59e0b44' }}>
               <span style={{ color: '#e2e8f0' }}>{t.famDesc}</span>
               <a href={PAY_FAMILY_URL} target="_blank" rel="noreferrer" style={{ padding: '7px 12px', borderRadius: 8, background: '#f59e0b', color: '#041019', fontWeight: 800, fontSize: 12, textDecoration: 'none', flexShrink: 0 }}>
-                {t.payBtn} $5.99
+                {t.payBtn} $4.99
               </a>
             </div>
             <div style={{ fontSize: 12, fontWeight: 700, color: '#34d399', borderTop: '1px solid rgba(52, 211, 153, 0.25)', paddingTop: 7 }}>
@@ -885,7 +891,7 @@ useEffect(() => {
             <div style={{ textAlign: 'left', background: '#0f172a', border: '1px solid #334155', borderRadius: 12, padding: 11, marginBottom: 10, color: '#cbd5e1', lineHeight: 1.5 }}>
             {legal === 'terms' && (isTwa
                 ? 'ATOL Scam & Link Guard Terms: Free tier includes 5 checks/day. Personal (500 checks/mo, up to 2 devices) and Family (2,000 checks/mo, up to 5 devices) are personal-use subscriptions activated via Access Key. Automated scraping or key sharing outside tier limits is prohibited.'
-                : 'ATOL Scam & Link Guard Terms: Free tier includes 5 checks/day. Personal ($2.99/mo, 500 checks, up to 2 devices) and Family ($5.99/mo, 2,000 checks, up to 5 devices) are personal-use subscriptions. Automated scraping or key sharing outside tier limits is prohibited.')}
+                : 'ATOL Scam & Link Guard Terms: Free tier includes 5 checks/day. Personal ($2.49/mo, 500 checks, up to 2 devices) and Family ($4.99/mo, 2,000 checks, up to 5 devices) are personal-use subscriptions. Automated scraping or key sharing outside tier limits is prohibited.')}
               {legal === 'privacy' && 'Privacy Policy: Submitted text and URLs are transmitted over HTTPS to ATOL servers and AI analysis models solely to generate your real-time verdict. Recent check history is kept only in temporary session memory (RAM) while the app is open and is automatically cleared when you close or refresh the page.'}
 
               
@@ -913,7 +919,7 @@ useEffect(() => {
               }}
               style={{ padding: '5px 11px', borderRadius: 8, border: 'none', background: '#10b981', color: '#042f2e', fontWeight: 800, fontSize: 11.5, cursor: 'pointer' }}
             >
-              {isTwa ? 'Access Key' : 'Upgrade ($2.99)'}
+              {isTwa ? 'Access Key' : 'Upgrade ($2.49)'}
             </button>
             
           </div>
