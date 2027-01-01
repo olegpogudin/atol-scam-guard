@@ -208,20 +208,24 @@ useEffect(() => {
     } catch {}
   };
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const content = String(reader.result || '').slice(0, 25000);
+    if (file.size > 5 * 1024 * 1024) {
+      setError('File too large (max 5 MB).');
+      return;
+    }
+    try {
+      const content = await file.slice(0, 25000).text();
       setText(content);
       setResult(null);
       setError('');
-    };
-    reader.onerror = () => setError('Failed to read file');
-    reader.readAsText(file);
-    e.target.value = '';
+    } catch {
+      setError('Failed to read file.');
+    }
   };
+  
 
   const buildReport = () => {
     if (!result) return '';
@@ -255,7 +259,8 @@ useEffect(() => {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    
   };
 
   const handleShareReport = async () => {
@@ -274,15 +279,18 @@ useEffect(() => {
   const badgeLabel = who?.role || (apiKey ? 'KEY' : 'FREE');
   const isAdmin = Boolean(who?.admin);
 
+  const isDanger = result?.risk_level === 'DANGER' || result?.risk_level === 'DANGEROUS';
   const riskColor = !result ? '#2dd4bf'
-    : result.risk_level === 'DANGEROUS' ? '#ef4444'
+    : isDanger ? '#ef4444'
     : result.risk_level === 'SUSPICIOUS' ? '#f59e0b'
     : '#10b981';
 
   const riskLabel = !result ? ''
-    : result.risk_level === 'DANGEROUS' ? t.danger
+    : isDanger ? t.danger
     : result.risk_level === 'SUSPICIOUS' ? t.suspicious
     : t.safe;
+  
+  
 
   return (
     <AtolHumanGate isTwa={isTwa} productName="ATOL SCAM & LINK GUARD">
@@ -654,7 +662,8 @@ useEffect(() => {
             <input
               ref={fileInputRef}
               type="file"
-              accept=".txt,.eml,.msg,.html,.htm,.md,.json,.csv,.log,.xml,text/*"
+              accept=".txt,.eml,.html,.htm,.md,.json,.csv,.log,.xml,text/*"
+              
               onChange={handleFileUpload}
               style={{ display: 'none' }}
             />
